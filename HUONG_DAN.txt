@@ -1,0 +1,6 @@
+BNL NOEL V5.1 — INDEX DA GAN THEME
+1. Sao lưu index.html hiện tại. Gói này dùng index nền Nơ Lụa V4 có Elias và Callum. Nếu index trên máy có chức năng mới hơn, chỉ thêm 2 link CSS cuối head và 1 script cuối body như index đi kèm; không ghi đè index mới hơn.
+2. Giải nén vào D:\BNL (cùng cấp với index.html cũ), cho phép thay index và no-lua.css nếu đang dùng đúng V4. Giữ nguyên mọi JS dữ liệu, ảnh, nhạc, Supabase hiện có.
+3. Mở D:\BNL\index.html, Ctrl+F5. Lần đầu mặc định Sugarplum, sau đó ghi nhớ lựa chọn. Ba nút Nơ Lụa / Sugarplum / Midnight.
+4. Nếu chỉ muốn xem thử không cần assets, mở HTML preview V5 riêng. Gói này không chứa ảnh hoặc dữ liệu; dùng chung assets gốc.
+5. Chưa deploy.

@@ -350,7 +350,7 @@ function cardWaitingHTML(c){
 
 function cardHTML(c){
   const age=cleanAge(c.age);
-  const job=shortJob(c.job);
+  const job=c.cardJob || shortJob(c.job);
   const quick=[age,job].filter(Boolean).join(" · ");
   const location=c.location || "";
 

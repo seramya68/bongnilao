@@ -5,13 +5,25 @@
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nhà của Bông</title>
+  <!-- Resolve the saved theme before CSS and the welcome popup can paint. -->
+  <script>
+    (() => {
+      const root = document.documentElement;
+      let saved = null;
+      try { saved = localStorage.getItem('bongNoelThemeV51'); } catch (_) {}
+      const mode = ['bow', 'sugar', 'mid'].includes(saved) ? saved
+        : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'mid' : 'sugar');
+      if (mode === 'bow') delete root.dataset.noel;
+      else root.dataset.noel = mode;
+    })();
+  </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css?v=20261116-full1">
   <link rel="stylesheet" href="assets/css/bong-community.css?v=20261122-inbox2">
   <link rel="stylesheet" href="assets/css/bong-inbox.css?v=20261122-inbox2">
+  <link rel="stylesheet" href="assets/css/no-lua.css?v=20261212-themefont1">
+  <link rel="stylesheet" href="assets/css/noel-fonts.css?v=20261212-v51">
+  <link rel="stylesheet" href="assets/css/noel-v5.css?v=20261212-themefont1">
 </head>
 
 <body>
@@ -768,9 +780,12 @@
     console.warn("Không thể cập nhật trạng thái thư chào:", error);
   }
 </script>
-<script src="assets/js/elias-data.js?v=20261204-elias1"></script>
-<script src="assets/js/app.js?v=20261122-inbox2"></script>
+<script src="assets/js/elias-data.js?v=20261212-restore1"></script>
+<script src="assets/js/callum-data.js?v=20261212-card3"></script>
+<script src="assets/js/felix-data.js?v=20261212-felix2"></script>
+<script src="assets/js/app.js?v=20261212-felix1"></script>
 
 <script src="assets/js/bong-community.js?v=20261122-inbox2"></script>
+<script src="assets/js/noel-v5.js?v=20261212-themefont1"></script>
 </body>
 </html>
