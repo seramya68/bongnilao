@@ -457,9 +457,15 @@ function showSaved(){
    PROFILE + GALLERY
    ========================================================= */
 
+function trackBongCharacter(eventName,c){
+  if(typeof window.gtag!=="function" || !c)return;
+  try{window.gtag("event",eventName,{character_name:c.name,character_key:characterShareKey(c),page_location:location.origin+location.pathname});}catch{}
+}
+
 function openProfile(id){
   const c=findChar(id);
   if(!c)return;
+  trackBongCharacter("character_view",c);
 
   currentId=id;
   activeEventCategory="Tất cả";
@@ -813,6 +819,7 @@ function renderStory(text){
 function openReader(id,chapter="background"){
   const c=findChar(id);
   if(!c)return;
+  trackBongCharacter("story_open",c);
 
   currentId=id;
   currentChapter=chapter;
@@ -2536,7 +2543,7 @@ async function loadNotificationCounts(){
 
 function handleGgaiAction(){
   const c=findChar(currentId);if(!c)return;
-  if(c.ggai){window.open(c.ggai,"_blank","noopener");return;}
+  if(c.ggai){trackBongCharacter("chatbot_open",c);window.open(c.ggai,"_blank","noopener");return;}
   openNotifyModal();
 }
 
