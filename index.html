@@ -38,6 +38,13 @@
   <link rel="stylesheet" href="assets/css/no-lua.css?v=20261212-themefont1">
   <link rel="stylesheet" href="assets/css/noel-fonts.css?v=20261212-v51">
   <link rel="stylesheet" href="assets/css/noel-v5.css?v=20261212-themefont1">
+  <!-- POV labels: separate from story-content tags -->
+  <style>
+    .bong-pov-card{display:flex;align-items:center;flex-wrap:wrap;margin:0 0 9px}
+    .bong-pov-profile{display:flex;align-items:center;flex-wrap:wrap;margin-top:8px}
+    .bong-pov-tag{display:inline-flex;align-items:center;max-width:100%;padding:5px 11px;border-radius:999px;border:1px solid rgba(181,114,147,.35);background:rgba(181,114,147,.10);color:inherit;font-size:11px;line-height:1.35;font-weight:750;letter-spacing:.025em;white-space:nowrap}
+    .bong-pov-any{border-color:rgba(127,105,196,.45);background:rgba(127,105,196,.14)}
+  </style>
 </head>
 
 <body>
@@ -227,6 +234,7 @@
             <div>
               <h1 id="profileName"></h1>
               <div class="profile-quickline-v12" id="profileQuickline"></div>
+              <div class="bong-pov-profile" id="profilePovBadge"></div>
             </div>
             <button class="profile-heart-v12" id="profileFav" onclick="toggleCurrentFavorite()">♡</button>
           </div>
@@ -797,7 +805,7 @@
 <script src="assets/js/elias-data.js?v=20261212-restore1"></script>
 <script src="assets/js/callum-data.js?v=20261212-card3"></script>
 <script src="assets/js/felix-data.js?v=20261212-felix2"></script>
-<script src="assets/js/app.js?v=20261222-ga4"></script>
+<script src="assets/js/app.js?v=20261223-pov1"></script>
 
 <script src="assets/js/bong-community.js?v=20261122-inbox2"></script>
 <script src="assets/js/noel-v5.js?v=20261212-themefont1"></script>

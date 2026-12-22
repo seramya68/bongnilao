@@ -348,6 +348,19 @@ function cardWaitingHTML(c){
   `;
 }
 
+// POV labels: Cian/Felix support BG and BL; other characters use BG/FemPOV.
+function characterPovLabel(c){
+  const identity=[c?.id,c?.slug,c?.name].filter(Boolean).join(" ");
+  return /\b(cian|felix)\b/i.test(identity)
+    ? {text:"AnyPOV · BG/BL",type:"any"}
+    : {text:"BG · FemPOV",type:"fem"};
+}
+
+function characterPovHTML(c){
+  const pov=characterPovLabel(c);
+  return `<span class="bong-pov-tag bong-pov-${pov.type}">${escapeHTML(pov.text)}</span>`;
+}
+
 function cardHTML(c){
   const age=cleanAge(c.age);
   const job=c.cardJob || shortJob(c.job);
@@ -381,6 +394,7 @@ function cardHTML(c){
 
       <div class="card-body card-body-v12">
         ${location ? `<div class="card-location-v12">⌖ ${escapeHTML(location)}</div>` : ""}
+        <div class="bong-pov-card">${characterPovHTML(c)}</div>
         <p class="card-hook-v12">${escapeHTML(cardTagline(c))}</p>
 
         <div class="card-status-row-v12">
@@ -477,6 +491,7 @@ function openProfile(id){
 
   const quick=[cleanAge(c.age),shortJob(c.job)].filter(Boolean).join(" · ");
   $("profileQuickline").textContent=quick;
+  $("profilePovBadge").innerHTML=characterPovHTML(c);
   $("profileQuote").textContent=c.quote || cardTagline(c);
   $("profileMeta").innerHTML=metaHTML(c,true)+tagHTML(c.tags || []);
 
