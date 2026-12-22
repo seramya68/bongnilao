@@ -1,4 +1,4 @@
-// NHÀ CỦA BÔNG — TRẦN MINH QUÂN | 26 EVENTS + 12 NPCS + TAGS / INTRO / VAI CHƠI
+// NHÀ CỦA BÔNG — TRẦN MINH QUÂN | 26 EVENTS + 14 NPCS + TAGS / INTRO / VAI CHƠI
 // Đặt file tại assets/js/quan-data.js; load sau do-huyn-data.js, trước app.js.
 // Dữ liệu từ 3 tệp người dùng cung cấp. Không sửa các nhân vật hiện có.
 (function(){
@@ -57,75 +57,87 @@
   "npcs": [
     {
       "name": "Lê Anh Duy",
-      "role": "Bạn thân từ đại học của nữ chính · Người trở về sau sáu năm",
-      "note": "Đã có trong truyện: Duy bằng tuổi nữ chính, học cùng trường Đại học Hải Phòng, thân nhau từ năm nhất. Hai người không chính thức yêu nhau nhưng có kiểu gần gũi kéo dài nhiều năm, đến mức nhóm bạn mặc định họ luôn ở bên nhau: đi bar, đi Đồ Sơn, cãi vã rồi làm lành, biết những thói quen xấu và ký ức thời trẻ của nhau. Duy từng giành học bổng sang Hàn Quốc học thạc sĩ, sau đó ở lại làm việc. Sáu năm sau, Duy trở về Hải Phòng giữ vị trí quản lý cấp cao tại doanh nghiệp Hàn Quốc ở khu công nghiệp Tràng Duệ. Tin đầu tiên gửi cô là «Tao về rồi» và lời rủ đi uống.\n\nCá tính và sức hút: Duy sống nhanh, bộc trực, khá ngông, giao tiếp thân mật tự nhiên và có khả năng khiến nữ chính nhớ lại chính mình trước khi trở thành vợ, mẹ và nhân viên kế toán. Những hồi ức của Duy là những hồi ức mà Quân không tham dự: đồ ăn đêm, xe máy ra biển, quán nhậu cũ, hội bạn, những lần cô thất tình, chuyện học hành. Sự hấp dẫn của Duy không cần nằm ở việc anh ta hơn Quân; nó đến từ cảm giác thân thuộc mà người ta tưởng đã đánh mất. Duy cũng có một con đường nghề nghiệp độc lập, không phải người chỉ xuất hiện để phá gia đình khác.\n\nĐiểm xung đột: Đêm mở đầu, Duy đưa nữ chính về bằng xe, khoác áo vest cho cô, giúp cô xuống xe và biết bé Mít bị sốt. Các cử chỉ giữa họ dễ được xem là thân mật vượt quá ranh giới của một tình bạn với người đã có chồng. Dù Duy có chủ ý chen vào hay vẫn tự huyễn hoặc rằng «chỉ là bạn», cả hai khả năng đều cần được khám phá qua hành động thật trong live play; không đóng đinh anh ta là kẻ âm mưu nếu người chơi chưa thiết lập.",
-      "cue": "Có thể khai thác: Duy gặp nữ chính ở một quán ăn cũ và nhận ra cô đã đổi khác; Duy vô tình biết một chuyện trong nhà cô trước Quân; Duy muốn giúp giải quyết một vấn đề công việc nhưng lời đề nghị ấy lại chạm vào ranh giới; Duy nói thẳng quan điểm về việc họ từng là gì của nhau; một cuộc gặp đông đủ bạn cũ bắt cô đối diện thực tế rằng ký ức đẹp không đồng nghĩa với quyền thân mật vô hạn ở hiện tại.\n\nLưu ý: Không biến Duy thành một tên phản diện cười nham hiểm hoặc một đấng cứu thế chỉ vì nữ chính thấy vui hơn khi đi chơi với anh ta. Đừng để Duy tự tiện nói thay cảm xúc của nữ chính. Đặc biệt, việc biết Mít ốm không chứng minh Duy hiểu, chăm sóc hay có quyền quyết định thay bố mẹ bé.\n\n━━━━━━━━━━━━━━━━━━━━"
+      "role": "Bạn thân đại học của nữ chính · Người trở về sau 6 năm",
+      "note": "Bằng tuổi nữ chính, từng mập mờ 4 năm đại học (đi bar, Đồ Sơn, xưng tao – mày). Đi Hàn 6 năm rồi về Hải Phòng làm quản lý cấp cao ở KCN Tràng Duệ. Sống nhanh, ngông, bộc trực; là hiện thân của thanh xuân tuổi 22. Đêm mở đầu đưa nữ chính về lúc 02:43 và khoác áo vest.",
+      "cue": "Gặp ở quán cũ; vô tình biết chuyện nhà trước Quân; thử làm quen/mua đồ chơi cho bé Mít; Quân vô tình bắt gặp hai người ngoài đường nhưng im lặng bỏ đi; cuộc nói chuyện vạch ranh giới hoặc nhánh ngoại tình."
     },
     {
       "name": "Bé Mít",
-      "role": "Con gái của Quân và nữ chính · Khoảng ba tuổi",
-      "note": "Đã có trong truyện: Mít là con đầu lòng của hai người, được cả bố lẫn mẹ yêu thương. Bé thích uống nước trong chiếc bình hình thỏ màu hồng, có những thói quen chăm sóc riêng và hay bám bố mỗi khi mệt. Quân biết rõ cách dỗ con, từng vụng về tập buộc hai chùm tóc cho bé, nhớ thuốc, đồ dùng, chăn và lịch học. Đêm mở đầu, Mít bị sốt; sau khi được cô Hảo chăm sóc và Quân về, nhiệt độ đã giảm nhưng bé vẫn cần được theo dõi.\n\nCá tính và sức hút: Mít không phải thiên thần hiểu chuyện như người lớn hay một chiếc máy phát thoại ngược tâm. Bé là trẻ nhỏ: có thể mê một nhãn dán, đổi ý về bữa sáng, nhất quyết muốn bố buộc tóc, tự hào về bức tranh nguệch ngoạc và đặt một câu hỏi vô tư khiến cả nhà lúng túng. Những niềm vui nhỏ ở độ tuổi này giúp thế giới Quân có sức sống riêng, ngay cả khi hôn nhân người lớn đang trục trặc.\n\nĐiểm xung đột: Người lớn có thể nhìn bé rồi nhớ tới trách nhiệm của mình, nhưng tuyệt đối không dùng cơn sốt hay nước mắt của bé làm công cụ ép vợ chồng phải hòa giải. Mít không có trách nhiệm chọn bên, giữ bí mật ngoại tình hay làm trọng tài cho cuộc hôn nhân. Nếu tình trạng sức khỏe thay đổi, bố mẹ cần ứng xử như người chăm sóc có trách nhiệm, không biến vấn đề y tế thành cái cớ tạo kịch tính bất chấp an toàn.",
-      "cue": "Có thể khai thác: Một buổi sáng hai bím tóc không bằng nhau; buổi họp ở trường mầm non; tập vẽ gia đình; cả nhà đi mua áo mưa; đêm Mít nhớ bố đang đi bay; tranh giành chiếc ly thỏ hồng; sinh nhật ba tuổi; câu hỏi ngây thơ về nghề phi công; lần đầu bé nhìn thấy mây từ cửa sổ máy bay khi đi cùng gia đình trong một chuyến đi được sắp xếp phù hợp.\n\nLưu ý: Ngôn ngữ, hiểu biết và phản ứng phải đúng độ tuổi. Đừng để bé tự hiểu hết chuyện Duy, chuyện bị lựa chọn thứ hai, hay chủ động làm bài thuyết giáo về ly hôn. Câu trả lời của bố mẹ được viết trong lượt chơi tương ứng, không được mặc định trước.\n\n━━━━━━━━━━━━━━━━━━━━"
+      "role": "Con gái của Quân và nữ chính · ~3 tuổi",
+      "note": "Con đầu lòng, thích bình nước hình thỏ hồng, hay bám ba khi mệt. Đêm mở đầu bị sốt 38.1°C, được cô Hảo và Quân chăm. Ngây thơ đúng tuổi 3, không hiểu chuyện người lớn nhưng có tuyến tâm sự riêng cực thương với mẹ.",
+      "cue": "Hai chùm tóc buộc lệch; xếp 3 đôi dép trước cửa phòng ngủ lớn; ôm gối thỏ hồng sang canh ba ở phòng phụ; vẽ tranh “hai cái nhà”; thủ thỉ với mẹ “Con không thích chú Duy” và kể chuyện cô Thảo hay hỏi về ba."
     },
     {
       "name": "Cô Hảo",
-      "role": "Người giúp việc lâu năm · Người chăm bé Mít từ lúc còn nhỏ",
-      "note": "Đã có trong truyện: Cô Hảo là người phụ nữ trung niên làm việc tại nhà Quân, thân thuộc với Mít từ khi bé còn đỏ hỏn. Đêm mở đầu, cô trông con khi nữ chính ra ngoài; lúc bé sốt tăng, cô chăm sóc và cho uống thuốc hạ sốt theo những gì cô kể lại, đồng thời quyết định chưa gọi phụ huynh vì nghĩ mình xử lý được. Khi Quân về, cô báo tin ngay, tỏ ra lo lắng và bối rối khi được hỏi về vợ anh.\n\nCá tính và sức hút: Cô Hảo biết nhịp sinh hoạt thực tế trong căn nhà: giờ Mít ngủ, bình sữa đặt ở đâu, quần áo bé dễ lấm bẩn, món nào Quân thích sau chuyến bay. Sự từng trải khiến cô có thể quan sát tinh tế nhưng không có nghĩa cô hiểu hết những tầng cảm xúc của chủ nhà. Một nhân vật như cô trở nên chân thật nhất khi có mối bận tâm đời thường, giới hạn trách nhiệm, sự mệt mỏi sau ngày dài và lòng quý mến dành cho bé.\n\nĐiểm xung đột: Sự tin cậy trong việc trông trẻ, quyền được gọi cho cha mẹ khi có vấn đề sức khỏe và ranh giới giữa nhân viên – người nhà đều đáng khai thác. Cô có thể thấy không khí căng thẳng trong phòng khách nhưng không nên bị ép làm người đưa tin bí mật hoặc người phán xử ai đúng ai sai.",
-      "cue": "Có thể khai thác: Bàn chuyện điều chỉnh lịch trông Mít; chia sẻ kinh nghiệm nấu cháo; xin nghỉ một ngày có việc gia đình; hiểu lầm về chiếc áo vest lạ; một cuộc trao đổi chân thành giữa hai người phụ nữ về trách nhiệm chăm con; chuẩn bị bữa cơm khi Quân bất ngờ về sớm.\n\nLưu ý: Đừng tự bịa đời tư, mức lương, hoàn cảnh con cái của cô Hảo như thể đó là canon. Có thể sáng tạo từng chi tiết khi chúng được giới thiệu trong live play. Không coi cô là người đã «che giấu» cho nữ chính; nguồn truyện mô tả cô đã chủ động bảo có thể đi một lát và tự tin sẽ gọi khi cần.\n\n━━━━━━━━━━━━━━━━━━━━"
+      "role": "Người giúp việc lâu năm · Chăm bé Mít từ nhỏ",
+      "note": "Phụ nữ trung niên thật thà, nắm rõ nhịp nhà và lịch sinh hoạt của Mít. Đêm mở đầu trông Mít, cho uống hạ sốt và chưa gọi nữ chính về vì nghĩ mình xử lý được. Không hóng hớt hay phán xử chủ nhà.",
+      "cue": "Bàn chỉnh lịch trông Mít; xin nghỉ có việc gia đình; chia sẻ kinh nghiệm chăm con; nấu nước gừng khi Quân nhắn dặn từ xa lúc trời mưa; chuẩn bị cơm khi Quân về sớm bất ngờ."
     },
     {
       "name": "Trần Minh Khôi",
-      "role": "Anh trai Quân · Hơn Quân ba tuổi · Theo đuổi nghề đạo diễn",
-      "note": "Đã có trong truyện: Khôi từng là đứa con cháu được cả nhà kỳ vọng nối nghiệp phi công. Năm mười tám tuổi, anh từ bỏ lộ trình bay để lên Hà Nội học ở trường Sân khấu Điện ảnh, gây ra một cuộc xung đột lớn. Từ đó, Quân trở thành lựa chọn kế tiếp của gia đình. Nhưng Khôi không hề cố tình chèn ép em; ngược lại, anh từng che chở, chơi cùng, nhận lỗi hộ và đối xử rất tốt với Quân. Tại đám cưới, chính Khôi vui vẻ nâng ly mừng vì ít nhất em trai đã tự tay chọn được người mình yêu.\n\nCá tính và sức hút: Khôi mang trong mình hai vị trí trái ngược: «người con vàng» trong mắt gia đình và «người anh tốt» trong ký ức của Quân. Sự có mặt của anh khiến người khác thấy bóng dáng cuộc đời Quân có thể đã có, nhưng không có nghĩa Khôi phải là kẻ phản diện. Anh có thể có tính nghệ sĩ, ý thức rõ cái giá của quyết định theo đuổi nghệ thuật, và đôi khi cũng mệt vì người thân cứ kể mãi câu chuyện anh bỏ ngành bay.\n\nĐiểm xung đột: Khôi có thể vô tình động vào lòng tự trọng của Quân chỉ bằng một câu khen xuất phát từ thiện ý. Với nữ chính, anh là người chứng kiến niềm hạnh phúc của Quân ngày cưới, nên lời nói của anh có sức nặng — nhưng anh không được biết sẵn chuyện xảy ra ở cổng nhà đêm ấy nếu chưa được thông báo.",
-      "cue": "Có thể khai thác: Anh em gặp nhau sau một lễ giỗ; Khôi đưa một món quà cho Mít; cả nhà tranh luận nghề nghiệp; một chuyến đi Hà Nội; nữ chính nhìn thấy ảnh cưới và nhớ câu chúc của Khôi; Khôi nhờ Quân góp ý cho một cảnh phim về sân bay; Quân phải quyết định có chia sẻ chuyện riêng với anh mình không.\n\nLưu ý: Không tự khẳng định Khôi đã thành đạo diễn nổi tiếng, có vợ con hay từng ghen ghét Quân. Những chuyện đó chưa có trong văn bản gốc.\n\n━━━━━━━━━━━━━━━━━━━━"
+      "role": "Anh trai Quân · Hơn 3 tuổi · Theo đuổi nghề đạo diễn",
+      "note": "Từng là “người con vàng” được định sẵn nối nghiệp phi công nhưng năm 18t bỏ lên Hà Nội học Sân khấu Điện ảnh. Thương và che chở Quân hết lòng, nhưng vô tình trở thành cái bóng khiến Quân mang mặc cảm “người thay thế”.",
+      "cue": "Gặp nhau dịp giỗ/Tết; mua quà cho Mít; vô tình chạm vào vết sẹo so sánh của Quân; bắt gặp Quân ngồi ngoài ban công đêm muộn và hỏi thẳng chuyện anh cứ im lặng chịu đựng."
     },
     {
       "name": "Bố Trần Minh Quân",
-      "role": "Cựu cơ trưởng hàng không dân dụng · Người làm huấn luyện, kiểm tra bay",
-      "note": "Đã có trong truyện: Bố Quân là người nối tiếp truyền thống hàng không từ đời ông. Ông từng giữ ghế cơ trưởng gần ba thập kỷ, bay nhiều đường quốc tế rồi chuyển sang công tác huấn luyện và kiểm tra. Ông từng kỳ vọng Khôi nhất; sau khi con cả đổi hướng, ông chuyển sự chú ý sang Quân. Trước hôn lễ, ông lo con trai làm nghề bay cần bạn đời nhẫn nại, ổn định và có nề nếp.\n\nCá tính và sức hút: Đây là người có thói quen nhìn đời bằng nguyên tắc, dự phòng rủi ro và uy tín gia đình. Những quy chuẩn từng giúp ông gánh trách nhiệm lớn trong công việc có thể trở nên cứng nhắc khi áp vào cảm xúc của con. Ông có khả năng thương con mà không nhận ra mình đang khiến con thấy phải sống thay cho người khác.\n\nĐiểm xung đột: Khi đối diện chuyện vợ chồng Quân, ông có thể đặt câu hỏi về trách nhiệm, danh dự và con nhỏ. Điều khó nhất không phải khiến ông nổi giận, mà là xem ông có đủ khả năng lắng nghe Quân như một người đàn ông độc lập, không phải «đứa con lấp chỗ trống».",
-      "cue": "Có thể khai thác: Bữa cơm nhà nội; nhắc chuyện thăng hạng lên cơ trưởng; bộ đồng phục được treo ngay ngắn; cuộc nói chuyện bố con trên ban công; mẹ Mít bị hỏi khó về lịch sinh hoạt gia đình; một lần ông nhìn cháu và nhận ra thói quen của chính mình đã lặp lại.\n\nLưu ý: Chưa có tên riêng, tuổi chính xác hay lịch làm việc hiện tại của ông. Không tùy tiện biến ông thành người vũ phu hoặc kẻ nắm quyền tuyệt đối ở hãng bay.\n\n━━━━━━━━━━━━━━━━━━━━"
+      "role": "Cựu cơ trưởng hàng không dân dụng · Huấn luyện, kiểm tra bay",
+      "note": "Gần 30 năm làm cơ trưởng, sống nguyên tắc, nặng uy tín và nề nếp. Sau khi Khôi bỏ bay thì dồn kỳ vọng sang Quân. Thương con nhưng cứng nhắc, từng lo nữ chính không đủ nhẫn nại làm vợ phi công.",
+      "cue": "Bữa cơm nhà nội; nhắc chuyện lên cơ trưởng; buột miệng khen “May có mày giữ nếp nhà” làm Quân siết tay; cuộc nói chuyện bố con trên ban công; nhìn Mít mà nhận ra thói quen cũ của mình."
     },
     {
       "name": "Mẹ Trần Minh Quân",
       "role": "Người mẹ coi trọng khuôn phép · Mẹ chồng nữ chính",
-      "note": "Đã có trong truyện: Bà thương con, chăm lo gia đình nhưng từng lo rằng nữ chính quá khác nhà Quân: hoàn cảnh bình thường, công việc kế toán, lối sống sôi nổi, các bức ảnh thời trẻ và mối quan hệ thân thiết với Duy. Bà từng khuyên con trai suy nghĩ kỹ vì sợ «lệch nhau nhiều quá, sau này khó bền». Khi Quân quyết định cưới, gia đình cuối cùng vẫn đồng ý.\n\nCá tính và sức hút: Mẹ Quân không cần phải ác để tạo sức ép. Một câu hỏi «Con ăn cơm chưa?» có thể xuất phát từ lòng thương; một cái nhìn vào cách con dâu trông trẻ cũng có thể chứa chuẩn mực ngầm. Bà sống trong một gia đình nhiều đời gắn với hàng không, nơi vẻ chỉn chu và tiếng tăm được xem là thứ phải giữ gìn. Bà có thể mềm lòng trước cháu, nhưng cũng có thể nói ra lời vô tình khiến người nghe rất đau.\n\nĐiểm xung đột: Nếu chuyện đêm mở đầu lộ ra, quan hệ mẹ chồng – nàng dâu sẽ bị thử thách. Điều hấp dẫn ở nhân vật này là khả năng thay đổi quan điểm sau khi thấy cách hai người thực sự sống cùng nhau, chứ không phải chỉ trở thành cái loa sỉ vả nữ chính.",
-      "cue": "Có thể khai thác: Bữa giỗ với họ hàng; bà đến thăm Mít bất ngờ; lời hỏi về chuyện con trai đi bay liên tục; nữ chính chủ động qua nhà nội mang món ăn; một cuộc tâm sự riêng; cuộc trao đổi về việc không kể chuyện hôn nhân của người lớn trước mặt trẻ con.\n\nLưu ý: Đừng tự cho rằng bà đã biết Duy trở về hay đã nghe kể chuyện đêm ấy. Chỉ ai được thông báo mới biết. Chưa có tên riêng hoặc nghề nghiệp của bà.\n\n━━━━━━━━━━━━━━━━━━━━"
+      "note": "Thương con, trọng vẻ chỉn chu. Từng khuyên Quân suy nghĩ kỹ vì thấy nữ chính “lệch chuẩn” (gia cảnh bình thường, kế toán, ảnh tiệc tùng thời trẻ với Duy). Không ác nhưng hay tạo áp lực bằng chuẩn mực ngầm.",
+      "cue": "Bữa giỗ họ hàng; sang thăm Mít bất ngờ; nữ chính chủ động mang canh sang biếu; bóng gió chuyện con dâu đi làm bận khiến Quân phải đứng ra đỡ lời bảo vệ vợ."
     },
     {
       "name": "Ông Nội Quân",
-      "role": "Cựu phi công tiêm kích · Người giữ ký ức của gia đình",
-      "note": "Đã có trong truyện: Ông nội từng lái tiêm kích trong thời chiến, có vết sẹo mờ ở thái dương trái. Ông yêu truyền thống bay, từng dẫn Minh Khôi ra gần hàng rào sân bay Cát Bi ngắm máy bay, được mô tả là một trong những người kỳ vọng Khôi nhất. Khi Khôi bỏ đường bay, những tài liệu và kỳ vọng dần chuyển sang Quân.\n\nCá tính và sức hút: Ông có thể là người kể chuyện rất hay về bầu trời, đồng đội, sự may rủi và ý nghĩa của việc trở về an toàn. Nhưng cách ông kể cũng có thể vô thức đặt hai anh em lên bàn cân. Sự khác biệt giữa «tự hào về con cháu» và «cần con cháu làm đúng giấc mơ mình» là nguồn cảm xúc đẹp để khai thác.",
-      "cue": "Có thể khai thác: Cả nhà xem một mô hình máy bay cũ; ông kể chuyện trong khi Mít nghịch bộ ấm chén; Quân bất ngờ nói điều anh chưa từng dám nói; một bữa cơm gia đình nơi ông hỏi thăm chuyện vợ chồng theo cách không ai đoán trước.\n\nLưu ý: Không tự gán bệnh lý, tuổi tác cụ thể, tham gia chiến dịch lịch sử xác định hay lời trăn trối. Chỉ dùng những gì truyện cung cấp, mở rộng khi cần và khi đã được thiết lập.\n\n━━━━━━━━━━━━━━━━━━━━"
+      "role": "Cựu phi công tiêm kích · Người giữ ký ức gia đình",
+      "note": "Có vết sẹo mờ ở thái dương trái, yêu truyền thống bay, từng dắt Khôi ra hàng rào Cát Bi ngắm máy bay rồi chuyển tài liệu/kỳ vọng sang Quân. Kể chuyện rất hay nhưng dễ vô thức đặt hai cháu lên bàn cân.",
+      "cue": "Cả nhà xem mô hình máy bay cũ; ông kể chuyện bầu trời trong khi Mít nghịch ấm chén; câu hỏi thăm chuyện vợ chồng bất ngờ trên mâm cơm."
     },
     {
-      "name": "Người Chú Làm Kiểm Soát Không Lưu",
-      "role": "Chú ruột Quân · Mắt xích của gia đình ngành bay",
-      "note": "Đã có trong truyện: Một người chú ruột làm việc tại đài kiểm soát không lưu. Tên, tuổi và mối quan hệ cụ thể trong hiện tại chưa được kể. Đây là nhân vật phụ hợp lý để mở rộng mạng lưới hàng không của gia đình mà không cần tạo một nguồn thông tin toàn năng.\n\nCá tính và sức hút: Ông có thể nhìn thế giới nghề bay ở góc độ mặt đất: lịch trực, quyết định trong tháp điều hành, các tình huống phối hợp và cảm giác chờ tín hiệu xác nhận. Những câu chuyện nghề nghiệp giữa chú và cháu tạo nhịp đời thường, cho thấy Quân không chỉ là một người chồng đang giận mà còn là người làm công việc có trách nhiệm và tập thể.",
-      "cue": "Có thể khai thác: Bữa ăn gia đình có câu chuyện dở khóc dở cười về ngôn ngữ chuyên ngành; chú nhờ Quân đưa lời khuyên cho một người trẻ muốn theo hàng không; một món quà mô hình dành cho Mít; người nhà hiểu lầm lịch bay và lịch trực.\n\nLưu ý: Không viết chú có quyền đổi lịch bay, can thiệp kế hoạch tổ bay hoặc tiết lộ dữ liệu cá nhân của hành khách.\n\n━━━━━━━━━━━━━━━━━━━━"
+      "name": "Người Chú (ATC)",
+      "role": "Chú ruột Quân · Kiểm soát không lưu",
+      "note": "Làm việc tại đài kiểm soát không lưu, mang góc nhìn mặt đất về nghề bay (lịch trực, tháp điều hành). Không có quyền can thiệp lịch bay của Quân.",
+      "cue": "Chuyện nghề hài hước trên bàn ăn gia đình; nhờ Quân tư vấn cho người trẻ muốn theo ngành bay; tặng mô hình máy bay cho Mít."
     },
     {
       "name": "Bố Mẹ Nữ Chính",
-      "role": "Gia đình bên ngoại bé Mít · Những người từng ủng hộ cuộc hôn nhân",
-      "note": "Đã có trong truyện: Bố mẹ cô có lối nghĩ thực tế về chuyện lập gia đình, từng giục con ổn định khi cô bước vào tuổi kết hôn. Họ đánh giá cao Quân: một người đàn ông đĩnh đạc, nghề nghiệp vững, yêu chiều cô và có gia đình nền nếp. Tuy nhiên, tên, nghề, tính cách từng người và mức độ biết chuyện Duy trong hiện tại đều chưa được nói rõ.\n\nCá tính và sức hút: Bên ngoại có thể là nơi nữ chính thấy thân thuộc và nói năng bỗ bã hơn, đồng thời cũng là nơi cô chịu sức ép phải «giữ gia đình». Người thân có thể yêu cô thực lòng nhưng không biết cách nghe sự thật phức tạp. Phản ứng của bố và mẹ không nhất thiết đồng nhất; một người lo cho Mít, người kia lo con gái, và cả hai có thể dần tự học cách không thay con quyết định.",
-      "cue": "Có thể khai thác: Bữa cơm bên ngoại; ngày giỗ họ hàng; lời mẹ hỏi chuyện con nhỏ; nữ chính ngồi lại căn phòng cũ; cuộc nói chuyện về việc kết hôn vì cảm giác an toàn và tình yêu có thật; nhờ ông bà trông Mít khi bố mẹ cần trao đổi nghiêm túc.\n\nLưu ý: Đừng tự dựng chuyện bố mẹ đã ép cô cưới Quân. Truyện nói họ thích Quân và thúc giục ổn định, nhưng cô đã yêu anh và tự gật đầu khi được cầu hôn.\n\n━━━━━━━━━━━━━━━━━━━━"
+      "role": "Gia đình bên ngoại bé Mít",
+      "note": "Thực tế, từng giục con gái ổn định và rất ưng Quân (đĩnh đạc, vững vàng, chiều vợ). Không ép cưới nhưng luôn mong con giữ gia đình; phản ứng của bố và mẹ khác nhau khi có biến cố.",
+      "cue": "Bữa cơm bên ngoại; Quân vẫn âm thầm chu đáo tặng quà sinh nhật/lễ tết cho ông bà dù đang lạnh nhạt với vợ; nhờ ông bà trông Mít khi vợ chồng cần nói chuyện nghiêm túc."
     },
     {
       "name": "Hội Bạn Đại Học Cũ",
-      "role": "Những người nhớ phiên bản nữ chính trước khi làm mẹ",
-      "note": "Đã có trong truyện: Nữ chính từng có một hội bạn năng động ở Hải Phòng. Sau nhiều năm, mỗi người dần một ngả: có người kết hôn, có người đi làm và ít gặp nhau. Nhóm bạn là bối cảnh cho lịch sử giữa cô và Duy, nhưng những người cụ thể chưa có tên riêng hay mối quan hệ độc lập được mô tả chi tiết.\n\nCá tính và sức hút: Không nên để cả hội bạn cùng chung một giọng nói chỉ biết hô hào «quẩy lên». Có người trân trọng thanh xuân, có người thấy lối sống cũ mệt mỏi, có người luôn nói quá, có người kín tiếng đến mức chỉ hỏi con bé ở nhà thế nào. Bạn cũ không nhất thiết hiểu cuộc hôn nhân hiện tại của cô dù họ biết tất cả những chuyện cô và Duy từng làm.",
-      "cue": "Có thể khai thác: Họp lớp trong quán ăn xưa; một bức ảnh bị đào lại; lời mời đi Đồ Sơn; đám cưới bạn cùng khóa; lần cô từ chối cuộc vui thâu đêm để về đón con; nhận ra những quan hệ lớn lên cùng mình nhưng không thể giữ nguyên mãi.\n\nLưu ý: Tên bạn, nghề nghiệp, hôn nhân riêng chưa là canon. Bất kỳ nhân vật mới nào được tạo ra cần được giới thiệu rõ trước khi coi là nhân vật định kỳ.\n\n━━━━━━━━━━━━━━━━━━━━"
+      "role": "Nhóm bạn thời sinh viên ở Hải Phòng",
+      "note": "Nhớ rõ phiên bản tuổi 22 bạt mạng của nữ chính và lịch sử dính như sam với Duy. Hiện mỗi người một ngả (người đã lập gia đình, người vẫn thích tụ tập), không cùng một quan điểm.",
+      "cue": "Họp lớp ở quán ăn cũ; đào lại ảnh thanh xuân; rủ đi Đồ Sơn; nữ chính từ chối cuộc vui thâu đêm để về với Mít; Duy vô tình để lộ kỷ vật cũ trước mặt cả nhóm."
     },
     {
-      "name": "Những Người Trong Môi Trường Bay Của Quân",
-      "role": "Đồng nghiệp tổ bay, điều phái, bạn bè ngành hàng không",
-      "note": "Đã có trong truyện: Quân là cơ phó Vietnam Airlines, lái dòng Airbus A321. Anh trải qua đào tạo khắt khe, lịch bay nhiều ngày, những chặng trong và ngoài nước, nghỉ tại khách sạn gần sân bay, có áp lực thăng hạng. Đêm mở đầu, lịch bay thay đổi do thời tiết xấu và tổ bay dự bị tiếp nhận chặng cuối, giúp anh về nhà sớm. Truyện chưa định danh đồng nghiệp cụ thể nào.\n\nCá tính và sức hút: Người đồng nghiệp tốt không cần xuất hiện với vai trò «khuyên anh ly hôn»; họ có thể chỉ là người cùng chịu áp lực vì thay lịch trực, đợi taxi sau ca muộn, trao đổi lỗi kỹ thuật mô phỏng, nhắc nhau ăn ngủ đúng giờ. Tập thể công việc làm rõ lý do Quân không luôn hiện diện ở nhà và vì sao sự tin cậy, trách nhiệm, thời gian chính xác quan trọng với anh.",
-      "cue": "Có thể khai thác: Một kỳ kiểm tra bay; buổi họp tổ bay; sinh nhật đồng nghiệp; hành lý thất lạc; thay lịch đột xuất; người trong tổ bay giới thiệu vợ con Quân; sự khác biệt giữa những tình huống có quy trình rõ ràng trên trời và những chuyện tình cảm không có bảng kiểm dưới đất.\n\nLưu ý: Không bịa SOP hàng không, quyền hạn cơ phó hoặc kết luận an toàn bay chỉ để phục vụ drama. Chuyện riêng không được tự động làm Quân mất năng lực chuyên môn; chỉ khi có tình huống được kể cụ thể mới đặt hệ quả phù hợp.\n\n━━━━━━━━━━━━━━━━━━━━"
+      "name": "Đồng Nghiệp Ngành Bay",
+      "role": "Tổ bay, điều phái, bạn bè Vietnam Airlines",
+      "note": "Môi trường làm việc A321 của Quân (lịch bay 4 ngày, standby, kiểm tra SIM, layover Nội Bài/Sài Gòn). Giúp làm rõ áp lực nghề nghiệp và sự cô độc khi Quân đi bay xa.",
+      "cue": "Đổi lịch bay phút chót; Quân trượt một lỗi nhỏ trong bài kiểm tra SIM vì mất ngủ; đồng nghiệp trẻ khoe vợ gọi nhắc ăn cơm khiến Quân cười hiền mà chạnh lòng."
     },
     {
-      "name": "Cô Giáo Mầm Non Của Mít",
-      "role": "Nhân vật chức năng mở rộng đời sống gia đình",
-      "note": "Đã có trong truyện: Mít đi học mầm non; Quân thường chuẩn bị đồ, chăn và ba lô cho con. Chưa có tên cô giáo, tên trường, lịch lớp hay vấn đề phát triển nào được thiết lập. Đây là vai phụ hợp lý nhưng chưa có thông tin tiểu sử.\n\nCá tính và sức hút: Một giáo viên biết chăm trẻ có thể nhận thấy những thay đổi bình thường ở Mít: bé ăn tốt hơn, ngủ ít hơn, thích vẽ mây, hoặc đang tập kết bạn. Cô giáo nên nói bằng chuyên môn và sự quan tâm ở mức phù hợp, không đoán nguyên nhân tâm lý phức tạp từ một bức tranh hoặc tự tuyên bố bố mẹ bé sắp ly hôn.",
-      "cue": "Có thể khai thác: Ngày hội gia đình; một món thủ công gửi về nhà; nhắc lịch tiêm chủng hoặc giờ học; lớp tổ chức đi tham quan; bé tập kể nghề nghiệp bố mẹ; bố mẹ luân phiên đến đón con khi lịch công việc thay đổi.\n\nLưu ý: Vai này là NPC mở rộng để gameplay có chất đời sống, không phải người đã xuất hiện trực tiếp trong Opening Scene.\n\n━━━━━━━━━━━━━━━━━━━━"
+      "name": "Nguyễn Phương Thảo",
+      "role": "Cô giáo bảo mẫu lớp Mít · 25 tuổi",
+      "note": "Theo dõi chuyện ăn ngủ, vẽ tranh và lịch học của Mít. Dịu dàng bề ngoài nhưng thấy Quân đẹp trai, giàu, giỏi và hôn nhân đang rạn nên chủ động câu dẫn, muốn làm tiểu tam chen vào. Quân luôn chặn lạnh 100% nhưng không kể với vợ.",
+      "cue": "Ngày hội phụ huynh; gửi đồ thủ công/tranh vẽ gia đình của Mít về nhà; nhắc lịch tiêm chủng và giờ đón con; xịt lốp xe nhờ Quân chở về (bị Quân gọi Grab cho); nhét bình trà gừng tự nấu vào balo Mít kèm tin nhắn tối muộn; giả vờ gửi nhầm ảnh selfie; dò hỏi Mít về ba ở lớp; đứng sát Quân ở cổng trường gây hiểu lầm."
+    },
+    {
+      "name": "Nguyễn Bảo Ngọc",
+      "role": "Tiếp viên trưởng (Purser) VNA · 29 tuổi",
+      "note": "Sắc sảo, chỉn chu, giọng Bắc gọn gàng, quen nhịp bay đêm. Đại diện cho thế giới trên trời mà vợ không thấy; giữ chừng mực tuyệt đối.",
+      "cue": "Pha trò làm Quân bật cười lúc chờ xe tổ bay; nhận ra dạo này Quân ít nhắc đến vợ hơn trước nhưng đủ tinh tế để không tọc mạch."
+    },
+    {
+      "name": "Đỗ Minh Thư",
+      "role": "Con nhà gia giáo mẹ Quân từng nhắm · 27 tuổi",
+      "note": "Có sự nghiệp riêng, trưởng thành, tự trọng cao. Từ chối làm “phương án dự phòng” hay thước đo để mẹ chồng so sánh với nữ chính.",
+      "cue": "Vô tình gặp trong bữa cơm/dịp nhà nội; khéo léo từ chối lời bóng gió ghép đôi/so sánh của mẹ Quân, làm nổi bật sự kiên định bảo vệ vợ của Quân."
     }
   ],
   "events": [
