@@ -1,0 +1,4 @@
+Thay assets/js/app.js trong GitHub bằng file cùng đường dẫn trong ZIP.
+Sửa: nhận category Nhà Nội/Nhà Ngoại; hiển thị số người chờ link dưới thẻ khi chưa có link.
+Không sửa Supabase, hoa, VIP, review.
+Lưu ý: số đếm cần RPC get_character_notification_counts hoạt động.

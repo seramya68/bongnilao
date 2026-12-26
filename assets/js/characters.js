@@ -33,7 +33,7 @@ window.CHARACTERS = [
       "Career Romance"
     ],
     "folder": "jamewhitmore",
-    "ggai": "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221FWn0gjiVs8zMM286wmH8VpvM_mdfZuHz%22%5D,%22action%22:%22open%22,%22userId%22:%22114658016621537334079%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
+    "ggai": "",
     "music": "james.mp3"
   },
   {
@@ -71,7 +71,7 @@ window.CHARACTERS = [
       "Second Chance"
     ],
     "folder": "nguyenminhkhai",
-    "ggai": "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2210JVgmLKWF9hoLGeHnFo8-lC4G6sSensd%22%5D,%22action%22:%22open%22,%22userId%22:%22114658016621537334079%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
+    "ggai": "",
     "music": "nguyenminhkhai.mp3"
   },
   {
@@ -90,7 +90,7 @@ window.CHARACTERS = [
       "Reunion"
     ],
     "folder": "lehaiphong",
-    "ggai": "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221qJ0hBJqK9BMx6Wvs4VAkiEqCOhPoQoja%22%5D,%22action%22:%22open%22,%22userId%22:%22114658016621537334079%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
+    "ggai": "",
     "music": "lehaiphong.mp3"
   }
 ];

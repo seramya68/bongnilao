@@ -1,6 +1,8 @@
-BNL NOEL V5.1 — INDEX DA GAN THEME
-1. Sao lưu index.html hiện tại. Gói này dùng index nền Nơ Lụa V4 có Elias và Callum. Nếu index trên máy có chức năng mới hơn, chỉ thêm 2 link CSS cuối head và 1 script cuối body như index đi kèm; không ghi đè index mới hơn.
-2. Giải nén vào D:\BNL (cùng cấp với index.html cũ), cho phép thay index và no-lua.css nếu đang dùng đúng V4. Giữ nguyên mọi JS dữ liệu, ảnh, nhạc, Supabase hiện có.
-3. Mở D:\BNL\index.html, Ctrl+F5. Lần đầu mặc định Sugarplum, sau đó ghi nhớ lựa chọn. Ba nút Nơ Lụa / Sugarplum / Midnight.
-4. Nếu chỉ muốn xem thử không cần assets, mở HTML preview V5 riêng. Gói này không chứa ảnh hoặc dữ liệu; dùng chung assets gốc.
-5. Chưa deploy.
+BNL V2 - WEB TEST, CHI KET NOI STAGING
+
+1. Day la ban web TEST, khong upload de ghi de web chinh.
+2. File supabase-config.js da tro ve BNL-STAGING. Tai khoan BNL chinh KHONG dang nhap duoc o ban nay; dung tai khoan test.
+3. Mo qua web server/hosting rieng (vi du GitHub Pages repo test), khong mo file:// truc tiep.
+4. Hien staging moi co 3 character_links gia: bnl-test-01, bnl-test-02, bnl-test-03. Chua co character hien thi tuong ung tren UI. Phai tao characters gia/ket noi character key de test click-to-unlock.
+5. Bang character_notifications va cac RPC khac cua web goc chua duoc migrate sang staging; mot so chuc nang ngoai unlock co the bao loi.
+6. KHONG su dung goi nay de deploy production. Can kiem thu browser, chinh RLS/SQL, migrate du lieu cu va thong bao trien khai.

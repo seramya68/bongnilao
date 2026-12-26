@@ -2382,3 +2382,43 @@ button{cursor:pointer}
     padding: 14px;
   }
 }
+
+/* BNL V2: hoa balance/history in existing top navigation */
+.topbar{position:relative}
+.bnl-flower-button{white-space:nowrap;cursor:pointer}
+.bnl-flower-panel{position:absolute;right:12px;top:calc(100% - 2px);z-index:120;width:min(370px,calc(100vw - 24px));padding:18px;border:1px solid #b68b62;border-radius:18px;background:#2d161e;color:#f5d9be;box-shadow:0 14px 38px #17090bbb;text-align:left}
+.bnl-flower-panel.hidden{display:none!important}
+.bnl-flower-head{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:17px}
+.bnl-flower-head button{background:transparent;border:0;color:#f5d9be;font-size:25px;cursor:pointer}
+.bnl-flower-panel p{margin:9px 0;font-size:13px;line-height:1.55}
+.bnl-flower-history-title{display:block;margin:15px 0 8px;font-size:13px}
+.bnl-flower-history{max-height:230px;overflow-y:auto;font-size:13px}
+.bnl-flower-event{padding:9px 0;border-top:1px solid #74505a;display:flex;justify-content:space-between;gap:12px}
+.bnl-flower-event time{font-size:11px;color:#d1aeb0;white-space:nowrap}
+.bnl-flower-foot{color:#dcb8bc}
+
+/* Bông nhớ bạn: local account hint, never a login bypass */
+.bnl-remembered{margin:12px 0 18px;padding:16px;border:1px solid rgba(222,139,171,.35);border-radius:16px;background:rgba(255,226,237,.12);text-align:center}
+.bnl-remembered.hidden{display:none!important}
+.bnl-remembered-heading{font-weight:800;font-size:1.05rem;margin-bottom:6px}
+.bnl-remembered p{margin:6px 0 10px;font-size:.9rem}
+.bnl-remembered-identity{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+.bnl-remembered-identity span{opacity:.7;font-size:.85rem}
+.bnl-remembered-primary{width:100%;padding:10px 12px;border:0;border-radius:12px;background:#dc729d;color:white;font-weight:700;cursor:pointer}
+.bnl-remembered-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.bnl-remembered-actions button{border:0;background:transparent;text-decoration:underline;cursor:pointer;color:inherit;font-size:.85rem}
+.bnl-remembered .bnl-remembered-hint{font-size:.78rem;opacity:.72;margin-bottom:0}
+
+/* BONG NI LAO — custom unlock confirmation */
+.bnl-confirm-backdrop[hidden]{display:none!important}
+.bnl-confirm-backdrop{position:fixed;inset:0;z-index:2147483000;background:rgba(23,10,19,.72);display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(7px)}
+.bnl-confirm-card{width:min(100%,430px);max-height:calc(100dvh - 40px);overflow:auto;box-sizing:border-box;background:linear-gradient(160deg,#fff9f6,#ffeaf0);border:2px solid #e8b3c6;border-radius:24px;padding:28px 24px 24px;text-align:center;color:#60384d;box-shadow:0 24px 80px rgba(20,4,14,.42);font-family:inherit}
+.bnl-confirm-flower{font-size:38px;line-height:1.4;margin-bottom:5px}
+.bnl-confirm-card h3{font-size:1.4rem;line-height:1.35;margin:6px 0 12px;color:#773e58}
+.bnl-confirm-card p{font-size:1rem;line-height:1.75;white-space:pre-line;margin:0 0 22px;color:#65495a}
+.bnl-confirm-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.bnl-confirm-actions button{min-height:45px;padding:10px 20px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer}
+.bnl-confirm-cancel{background:#fff;border:1px solid #d8a5b7;color:#774c5f}
+.bnl-confirm-accept{background:#a94c77;border:1px solid #a94c77;color:#fff;box-shadow:0 5px 16px rgba(169,76,119,.2)}
+.bnl-confirm-actions button:focus-visible{outline:3px solid #5c8f78;outline-offset:3px}
+@media(max-width:420px){.bnl-confirm-card{padding:24px 17px}.bnl-confirm-actions button{flex:1}}

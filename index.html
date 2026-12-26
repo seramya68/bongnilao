@@ -19,6 +19,9 @@
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nhà của Bông</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/bong-duck-32.png?v=1">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/bong-duck-192.png?v=1">
+  <link rel="apple-touch-icon" href="assets/icons/bong-duck-192.png?v=1">
   <!-- Resolve the saved theme before CSS and the welcome popup can paint. -->
   <script>
     (() => {
@@ -32,12 +35,11 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="assets/css/style.css?v=20261116-full1">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261226-flower-history1">
   <link rel="stylesheet" href="assets/css/bong-community.css?v=20261122-inbox2">
   <link rel="stylesheet" href="assets/css/bong-inbox.css?v=20261122-inbox2">
   <link rel="stylesheet" href="assets/css/no-lua.css?v=20261212-themefont1">
   <link rel="stylesheet" href="assets/css/noel-fonts.css?v=20261212-v51">
-  <link rel="stylesheet" href="assets/css/noel-v5.css?v=20261212-themefont1">
   <!-- POV labels: separate from story-content tags -->
   <style>
     .bong-pov-card{display:flex;align-items:center;flex-wrap:wrap;margin:0 0 9px}
@@ -45,6 +47,7 @@
     .bong-pov-tag{display:inline-flex;align-items:center;max-width:100%;padding:5px 11px;border-radius:999px;border:1px solid rgba(181,114,147,.35);background:rgba(181,114,147,.10);color:inherit;font-size:11px;line-height:1.35;font-weight:750;letter-spacing:.025em;white-space:nowrap}
     .bong-pov-any{border-color:rgba(127,105,196,.45);background:rgba(127,105,196,.14)}
   </style>
+<link rel="stylesheet" href="assets/css/bong-garden.css?v=20261226-garden-perf1" />
 </head>
 
 <body>
@@ -93,10 +96,11 @@
 
     <nav class="nav">
       <button class="active" onclick="window.scrollTo({top:0,behavior:'smooth'})">⌂ <span>Trang chủ</span></button>
+      <button type="button" onclick="openBnlHandbook()">📖 <span>Sổ tay</span></button>
       <button onclick="scrollToCategory('traiTay')">♡ <span>Nhà ngoại</span></button>
       <button onclick="scrollToCategory('traiViet')">♡ <span>Nhà nội</span></button>
       <button onclick="showSaved()">☆ <span>Đã lưu</span></button>
-      <button class="bong-inbox-nav" onclick="toggleChat()">💬 <span>Bông</span><span class="inbox-nav-badge" id="bongInboxBadge" hidden>0</span></button>
+      <button class="bong-inbox-nav" onclick="toggleChat()"><svg class="bnl-inbox-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> <span>Bông</span><span class="inbox-nav-badge" id="bongInboxBadge" hidden>0</span></button>
     </nav>
 
     
@@ -114,12 +118,21 @@
       </div>
 
       <div class="top-actions-v5">
+        <button type="button" id="bnlFlowerButton" class="pill-btn bnl-flower-button" onclick="toggleBnlFlowerPanel()" aria-label="Xem lượt hoa và lịch sử mở khóa" aria-expanded="false">🌸 <span id="bnlFlowerCount">—</span></button>
         <button class="pill-btn saved-btn" onclick="showSaved()">♡ <span id="savedCount">0</span> đã lưu</button>
 
         <button class="pill-btn login-btn" id="authButton" onclick="openAuth()">
           Đăng nhập / Đăng ký
         </button>
       </div>
+      <section id="bnlFlowerPanel" class="bnl-flower-panel hidden" aria-label="Lịch sử hoa mở khóa">
+        <div class="bnl-flower-head"><strong>🌸 Hoa mở khóa</strong><button type="button" onclick="toggleBnlFlowerPanel(false)" aria-label="Đóng">×</button></div>
+        <p id="bnlFlowerSummary">Đăng nhập để nhận 2 lượt mở khóa miễn phí ♡</p>
+        <button type="button" class="bnl-handbook-flower-link" onclick="openBnlHandbook(3)">🌸 Hoa dùng để làm gì? <span aria-hidden="true">↗</span></button>
+        <strong class="bnl-flower-history-title">Lịch sử của bạn</strong>
+        <div id="bnlFlowerHistory" class="bnl-flower-history">Đăng nhập để xem lịch sử nha ♡</div>
+        <p id="bnlFlowerFoot" class="bnl-flower-foot">Review hợp lệ: +2 🌸 · Mở lại nhân vật cũ: không trừ lượt</p>
+      </section>
     </header>
 
     <section class="hero">
@@ -234,13 +247,11 @@
             <div>
               <h1 id="profileName"></h1>
               <div class="profile-quickline-v12" id="profileQuickline"></div>
-              <div class="bong-pov-profile" id="profilePovBadge"></div>
             </div>
             <button class="profile-heart-v12" id="profileFav" onclick="toggleCurrentFavorite()">♡</button>
           </div>
 
           <div class="profile-quote profile-quote-v12" id="profileQuote" style="white-space: pre-line"></div>
-
           <div class="profile-actions profile-actions-v12">
             <button class="primary" id="ggaiBtn" onclick="handleGgaiAction()">Mở GGAI ↗</button>
             <button class="secondary" onclick="openReader(currentId,'background')">Đọc truyện</button>
@@ -577,6 +588,17 @@
 
       <div id="loginPanel" class="auth-panel hidden">
         <h2>Đăng nhập</h2>
+        <div class="bnl-remembered hidden" id="bnlRememberedAccount">
+          <div class="bnl-remembered-heading">🌸 Bông nhớ bạn nè!</div>
+          <p>Bạn từng đăng nhập trên trình duyệt này bằng:</p>
+          <div class="bnl-remembered-identity"><strong id="bnlRememberedName"></strong><span id="bnlRememberedUsername"></span></div>
+          <button type="button" class="bnl-remembered-primary" onclick="bnlContinueRememberedAccount()">Tiếp tục với tài khoản này</button>
+          <div class="bnl-remembered-actions">
+            <button type="button" onclick="bnlLoginOtherAccount()">Đăng nhập tài khoản khác</button>
+            <button type="button" onclick="bnlForgetRememberedAccount()">Quên tài khoản này</button>
+          </div>
+          <p class="bnl-remembered-hint">Để bảo vệ tài khoản, bạn vẫn cần nhập mật khẩu sau khi đăng xuất ♡</p>
+        </div>
         <p class="auth-desc">Điền username và password của bạn.</p>
 
         <label>Username</label>
@@ -805,9 +827,33 @@
 <script src="assets/js/elias-data.js?v=20261212-restore1"></script>
 <script src="assets/js/callum-data.js?v=20261212-card3"></script>
 <script src="assets/js/felix-data.js?v=20261212-felix2"></script>
-<script src="assets/js/app.js?v=20261223-pov1"></script>
+<script src="assets/js/duong-data.js?v=20261226-duong1"></script>
+<script src="assets/js/app.js?v=20261226-flower-history1"></script>
 
 <script src="assets/js/bong-community.js?v=20261122-inbox2"></script>
-<script src="assets/js/noel-v5.js?v=20261212-themefont1"></script>
+
+<!-- BONG NI LAO: custom flower unlock confirmation -->
+<div class="bnl-confirm-backdrop" id="bnlUnlockConfirm" hidden>
+  <div class="bnl-confirm-card" role="dialog" aria-modal="true" aria-labelledby="bnlConfirmTitle" aria-describedby="bnlConfirmDescription">
+    <div class="bnl-confirm-flower" aria-hidden="true">🌸</div>
+    <h3 id="bnlConfirmTitle">Mở cánh cửa khu vườn?</h3>
+    <p id="bnlConfirmDescription"></p>
+    <div class="bnl-confirm-actions">
+      <button type="button" class="bnl-confirm-cancel" id="bnlConfirmCancel">Để sau</button>
+      <button type="button" class="bnl-confirm-accept" id="bnlConfirmAccept">Chơi ngay ♡</button>
+    </div>
+  </div>
+</div>
+<script src="assets/js/bong-garden.js?v=20261226-garden-perf2"></script>
+<div id="bnlHandbookOverlay" class="bnl-handbook-overlay" hidden><section class="bnl-handbook-dialog" role="dialog" aria-modal="true" aria-labelledby="bnlHandbookTitle" tabindex="-1"><header class="bnl-handbook-header"><div><span class="bnl-handbook-kicker">🌷 MỘT CHÚT CHỈ DẪN TRƯỚC KHI DẠO VƯỜN</span><h2 id="bnlHandbookTitle">📖 Sổ tay nhà Bông ♡</h2></div><button type="button" class="bnl-handbook-close" onclick="closeBnlHandbook()" aria-label="Đóng sổ tay">×</button></header><div class="bnl-handbook-scroll">
+<details class="bnl-handbook-section" data-handbook-section="1" open><summary><span class="bnl-handbook-number">01</span><span>Chào mừng ghé chơi góc nhỏ của tui!</span><span class="bnl-handbook-chevron" aria-hidden="true">⌄</span></summary><div class="bnl-handbook-content"><p>Helu cả nhà, ngồi xuống đây làm miếng trà rồi lật nhanh cuốn sổ tay này trước khi lạc lối trong khu vườn nhà Bông nha. Nếu đây là lần đầu bạn ghé <strong>BONG NI LAO</strong>, thì đây là thư viện lưu trữ mấy anh chồng do chính tay tui ấp ủ. Tui viết sổ tay ngắn gọn thôi, để mọi người đỡ bỡ ngỡ và biết đường “dắt” nhân vật về chơi cho mượt mà nhất =)))</p></div></details>
+<details class="bnl-handbook-section" data-handbook-section="2" ><summary><span class="bnl-handbook-number">02</span><span>Bắt đầu chơi thế nào?</span><span class="bnl-handbook-chevron" aria-hidden="true">⌄</span></summary><div class="bnl-handbook-content"><p>Đơn giản lắm, chỉ vài bước là xong xuôi:</p><ol><li><strong>Tạo một chiếc tài khoản:</strong> Chọn username dễ nhớ, đặt mật khẩu và tên hiển thị bạn thích. Tài khoản mới được tặng <strong>2 🌸</strong> làm quà ra mắt.</li><li><strong>Dạo vườn ngắm nhân vật:</strong> Thoải mái xem hồ sơ, đọc <em>Background Story</em>, <em>Opening Scene</em>, dàn <em>NPC</em> và gợi ý tình huống miễn phí. Đọc cho kỹ xem hợp gu không rồi hẵng chốt đơn nha.</li><li><strong>Mở khóa link chơi:</strong> Chấm được ai rồi thì dùng <strong>1 🌸</strong> để mở khóa link trò chuyện lần đầu. Và thế là bạn có thể bước vào thế giới của người ấy!</li></ol></div></details>
+<details class="bnl-handbook-section" data-handbook-section="3" ><summary><span class="bnl-handbook-number">03</span><span>Hoa 🌸 là gì và dùng để làm gì?</span><span class="bnl-handbook-chevron" aria-hidden="true">⌄</span></summary><div class="bnl-handbook-content"><p>Trong nhà Bông không dùng tiền để mở link chơi, mình dùng <strong>hoa (🌸)</strong> cho thơ mộng nha:</p><ul><li><strong>2 🌸 làm vốn:</strong> Mỗi tài khoản mới có 2 hoa để thử mở tối đa 2 nhân vật.</li><li><strong>1 🌸 mở khóa một lần:</strong> Mỗi nhân vật có link chơi chỉ trừ hoa ở lần mở đầu tiên. Những lần sau đăng nhập đúng tài khoản thì không bị trừ thêm.</li><li><strong>Theo dõi túi hoa:</strong> Bấm biểu tượng 🌸 ở đầu trang để xem số dư và lịch sử nhận, dùng hoa.</li></ul></div></details>
+<details class="bnl-handbook-section" data-handbook-section="4" ><summary><span class="bnl-handbook-number">04</span><span>Làm sao để kiếm thêm hoa?</span><span class="bnl-handbook-chevron" aria-hidden="true">⌄</span></summary><div class="bnl-handbook-content"><p>Xài hết 2 bông ban đầu thì sao? <strong>Chơi xong nhớ quay lại viết review cho tui!</strong></p><p>Sau khi thực sự trò chuyện cùng nhân vật, bạn có thể gửi review hợp lệ để được cộng <strong>2 🌸</strong> — tối đa một lần thưởng cho mỗi nhân vật theo quy định. Tui thích đọc cảm nhận thật: khen, chê, hay kể mấy pha nhân vật làm bạn “xỉu lên xỉu xuống” cũng được hết.</p><p>Chỉ xin cả nhà đừng spam hoặc review khi chưa chơi nha, hic. Hoa là lời cảm ơn cho những chia sẻ có tâm mà ♡</p></div></details>
+<details class="bnl-handbook-section" data-handbook-section="5" ><summary><span class="bnl-handbook-number">05</span><span>Những góc nhỏ trong nhà Bông</span><span class="bnl-handbook-chevron" aria-hidden="true">⌄</span></summary><div class="bnl-handbook-content"><ul><li><strong>Hồ sơ chi tiết:</strong> Tiểu sử, Opening Scene, NPC và gợi ý tình huống — như một cuốn tiểu thuyết mini.</li><li><strong>Thư viện truyện &amp; Gallery:</strong> Đọc thêm truyện và ngắm ảnh nhân vật.</li><li><strong>Lưu yêu thích &amp; Tìm kiếm:</strong> Thả tim lưu người hợp gu hoặc gõ tên vào thanh tìm kiếm.</li><li><strong>Bốc ngẫu nhiên:</strong> Phân vân quá thì để vũ trụ chọn hộ một anh =)))</li><li><strong>Chia sẻ &amp; Nhắn tin cho Bông:</strong> Rủ bạn bè chơi chung, góp ý hoặc báo lỗi cho tui nha.</li></ul></div></details>
+<details class="bnl-handbook-section" data-handbook-section="6" ><summary><span class="bnl-handbook-number">06</span><span>Khi nhân vật chưa có link chơi</span><span class="bnl-handbook-chevron" aria-hidden="true">⌄</span></summary><div class="bnl-handbook-content"><p>Đôi khi bạn sẽ thấy nhân vật đã có hồ sơ nhưng chưa có link — đó là những “dự án” tui đang hoàn thiện đó =)))</p><p>Nếu lỡ phải lòng ai, bạn có thể đăng ký nhận thông báo tại trang nhân vật. Khi link được cập nhật, việc nhận thông báo còn phụ thuộc vào tính năng thông báo và quyền bạn đã cho phép trên thiết bị nha.</p></div></details>
+<details class="bnl-handbook-section" data-handbook-section="7" ><summary><span class="bnl-handbook-number">07</span><span>Những câu hỏi thường gặp</span><span class="bnl-handbook-chevron" aria-hidden="true">⌄</span></summary><div class="bnl-handbook-content"><div class="bnl-handbook-faq"><strong>Mở khóa rồi, lần sau có mất hoa nữa không?</strong><p>Không nha! Chỉ trừ 1 🌸 ở lần đầu tiên cho mỗi nhân vật có link. Cứ đăng nhập đúng tài khoản là chơi tiếp thôi.</p><strong>Đổi điện thoại hay máy tính có mất hoa không?</strong><p>Không. Số hoa và danh sách đã mở gắn với tài khoản của bạn. Đăng nhập lại là xem được nha.</p><strong>Chưa chơi nhưng đọc hồ sơ thấy hay, review lấy hoa được không?</strong><p>Hic, không được nhaaa. Review nhận hoa phải dựa trên trải nghiệm trò chuyện thực tế.</p><strong>Hết sạch hoa thì làm sao?</strong><p>Bạn vẫn chơi tiếp các nhân vật đã mở. Sau khi chơi, có thể gửi review hợp lệ để nhận thêm hoa theo quy định.</p><strong>Có cần tài khoản để đọc hồ sơ, đọc truyện không?</strong><p>Bạn có thể dạo xem hồ sơ và khám phá nội dung công khai. Để nhận hoa, mở khóa link và sử dụng các tính năng cần tài khoản thì nhớ đăng ký nha.</p></div></div></details>
+<details class="bnl-handbook-section" data-handbook-section="8" ><summary><span class="bnl-handbook-number">08</span><span>Lời nhắn cuối từ Bông ♡</span><span class="bnl-handbook-chevron" aria-hidden="true">⌄</span></summary><div class="bnl-handbook-content"><p>Cảm ơn bạn đã ghé thăm và đọc tới tận dòng này. Với tui, <strong>BONG NI LAO</strong> không chỉ là một trang web xếp đầy hồ sơ nhân vật, mà là một góc nhỏ để tụi mình cùng kể chuyện, cùng cười, cùng suy và tìm chút bình yên sau những ngày dài mệt mỏi.</p><p>Chúc bạn có những giờ phút trò chuyện thật vui trong khu vườn này. Có gì cần cứ ới tui một tiếng, tui vẫn luôn loanh quanh ở đây cùng mấy bé vịt đó nhaaa ♡</p></div></details>
+</div><footer class="bnl-handbook-footer">Gửi từ Bông, kèm một bông hoa và một bé vịt 🦆 ♡</footer></section></div><link rel="stylesheet" href="assets/css/bong-handbook.css?v=20261226-2"><script src="assets/js/bong-handbook.js?v=20261226-1" defer></script>
 </body>
 </html>

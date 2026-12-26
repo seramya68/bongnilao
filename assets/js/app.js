@@ -235,7 +235,13 @@ function tagHTML(tags=[]){
   `;
 }
 
+function normalizedCategory(category){
+  return ["Nhà Nội", "Nhà nội", "Chồng Việt Nam"].includes(category) ? "Chồng Việt Nam" :
+    ["Nhà Ngoại", "Nhà ngoại", "Chồng Tây"].includes(category) ? "Chồng Tây" : category;
+}
+
 function displayCategoryLabel(category){
+  category=normalizedCategory(category);
   if(category==="Chồng Tây")return "Nhà ngoại";
   if(category==="Chồng Việt Nam")return "Nhà nội";
   return category || "";
@@ -361,6 +367,49 @@ function characterPovHTML(c){
   return `<span class="bong-pov-tag bong-pov-${pov.type}">${escapeHTML(pov.text)}</span>`;
 }
 
+// Garden card status: derive unlocked keys from the existing authenticated RPC.
+// Never infer unlock ownership from a browser cache or from link availability.
+let bnlUnlockedKeys=new Set();
+let bnlUnlockOwner=null;
+let bnlUnlockLoaded=false;
+let bnlUnlockLoadSeq=0;
+function bnlCardUnlockState(c){
+  if(!c.ggai)return {text:"🔔 Chờ link",kind:"waiting"};
+  if(!authSession?.user?.id)return {text:"🔒 Đăng nhập để mở",kind:"guest"};
+  if(!bnlUnlockLoaded||bnlUnlockOwner!==authSession.user.id)return {text:"🌸 Có link chơi",kind:"pending"};
+  return bnlUnlockedKeys.has(String(c.id))
+    ? {text:"♡ Đã mở",kind:"unlocked"}
+    : {text:bnlVipUnlimited?"🌸 VIP mở miễn phí":"🌸 Mở bằng 1 hoa",kind:"locked"};
+}
+function bnlCardStatusHTML(c){
+  const state=bnlCardUnlockState(c);
+  return `<span class="bnl-card-unlock bnl-card-unlock--${state.kind}">${state.text}</span>`;
+}
+function bnlUpdateProfilePlayButton(){
+  const btn=document.getElementById("ggaiBtn");
+  const c=findChar(currentId);
+  if(!btn||!c)return;
+  const state=bnlCardUnlockState(c);
+  btn.textContent=!c.ggai?"🔔 Báo tui khi có link":state.kind==="unlocked"?"♡ Chơi tiếp ↗":state.kind==="locked"?(bnlVipUnlimited?"🌸 VIP · Chơi miễn phí ↗":"🌸 Mở bằng 1 hoa ↗"):state.kind==="guest"?"🔒 Đăng nhập để chơi":"Chơi ngay ↗";
+}
+async function bnlRefreshUnlockedCharacters(){
+  const owner=authSession?.user?.id||null;
+  const seq=++bnlUnlockLoadSeq;
+  bnlUnlockedKeys=new Set();
+  bnlUnlockOwner=owner;
+  bnlUnlockLoaded=false;
+  renderAll();bnlUpdateProfilePlayButton();
+  if(!owner||!sb)return;
+  const {data,error}=await sb.rpc("bnl_unlock_history");
+  if(seq!==bnlUnlockLoadSeq||owner!==authSession?.user?.id)return;
+  if(error){console.warn("Could not load unlocked character labels",error);return;}
+  bnlUnlockedKeys=new Set((Array.isArray(data)?data:[])
+    .filter(item=>item?.type==="unlock"&&item.character_key)
+    .map(item=>String(item.character_key)));
+  bnlUnlockLoaded=true;
+  renderAll();bnlUpdateProfilePlayButton();
+}
+
 function cardHTML(c){
   const age=cleanAge(c.age);
   const job=c.cardJob || shortJob(c.job);
@@ -399,8 +448,9 @@ function cardHTML(c){
 
         <div class="card-status-row-v12">
           ${cardRatingHTML(c.id)}
-          ${!c.ggai ? cardWaitingHTML(c) : `<span class="card-link-ready-v12">GGAI ✓</span>`}
+          ${bnlCardStatusHTML(c)}
         </div>
+        ${cardWaitingHTML(c)}
 
         <div class="card-actions card-actions-v12">
           <button class="profile-btn" onclick="openProfile('${c.id}')">Xem hồ sơ</button>
@@ -419,7 +469,7 @@ function renderAll(){
     ["Chồng Tây","westernGrid","westernCount"],
     ["Chồng Việt Nam","vietnamGrid","vietnamCount"]
   ].forEach(([category,gridId,countId])=>{
-    let list=characters.filter(c=>c.category===category);
+    let list=characters.filter(c=>normalizedCategory(c.category)===category);
 
     if(q){
       list=list.filter(c=>
@@ -450,8 +500,8 @@ function showSaved(){
 
   if($("searchInput")) $("searchInput").value="";
 
-  const west=characters.filter(c=>ids.includes(c.id)&&c.category==="Chồng Tây");
-  const viet=characters.filter(c=>ids.includes(c.id)&&c.category==="Chồng Việt Nam");
+  const west=characters.filter(c=>ids.includes(c.id)&&normalizedCategory(c.category)==="Chồng Tây");
+  const viet=characters.filter(c=>ids.includes(c.id)&&normalizedCategory(c.category)==="Chồng Việt Nam");
 
   $("westernGrid").innerHTML=west.length
     ? west.map(cardHTML).join("")
@@ -491,7 +541,7 @@ function openProfile(id){
 
   const quick=[cleanAge(c.age),shortJob(c.job)].filter(Boolean).join(" · ");
   $("profileQuickline").textContent=quick;
-  $("profilePovBadge").innerHTML=characterPovHTML(c);
+  if($("profilePovBadge")) $("profilePovBadge").innerHTML=characterPovHTML(c);
   $("profileQuote").textContent=c.quote || cardTagline(c);
   $("profileMeta").innerHTML=metaHTML(c,true)+tagHTML(c.tags || []);
 
@@ -522,6 +572,8 @@ function openProfile(id){
     ggai.classList.remove("disabled");
   }
 
+  bnlUpdateProfilePlayButton();
+  refreshBnlUnlockStatus();
   renderCharacterPlayground(c);
   switchProfileTab("overview");
   updateProfileFavorite();
@@ -1077,10 +1129,14 @@ async function initSupabase(){
       if(session){await loadCurrentProfile();if(inboxChatOpen())await loadChatThread();}
       else{currentProfile=null;clearChatThreadUI();}
       updateAuthButton();await inboxRefreshBadge();await loadReviewStats();
+      await refreshBnlUnlockStatus();
+      await bnlRefreshUnlockedCharacters();
     },0);
   });
 
   updateAuthButton();
+  await refreshBnlUnlockStatus();
+  await bnlRefreshUnlockedCharacters();
 }
 
 function updateBackendStatus(text){
@@ -1102,6 +1158,50 @@ function normalizeUsername(username){
 
 function usernameToVirtualEmail(username){
   return `${normalizeUsername(username)}@users.nhacuabong.local`;
+}
+
+/* Remember only public account labels on this browser; never store passwords. */
+const BNL_REMEMBERED_ACCOUNT_KEY="bnl_remembered_account_v1";
+function bnlRememberAccount(){
+  if(!currentProfile?.username)return;
+  try{localStorage.setItem(BNL_REMEMBERED_ACCOUNT_KEY,JSON.stringify({username:String(currentProfile.username),displayName:String(currentProfile.display_name||currentProfile.username)}));}catch(_e){}
+}
+function bnlGetRememberedAccount(){
+  try{
+    const raw=localStorage.getItem(BNL_REMEMBERED_ACCOUNT_KEY);
+    if(!raw)return null;
+    const account=JSON.parse(raw);
+    if(!account||typeof account.username!=="string"||!/^[a-z0-9._-]{3,24}$/.test(account.username))return null;
+    return {username:account.username,displayName:String(account.displayName||account.username).slice(0,80)};
+  }catch(_e){return null;}
+}
+function bnlForgetRememberedAccount(){
+  try{localStorage.removeItem(BNL_REMEMBERED_ACCOUNT_KEY);}catch(_e){}
+  const username=$("loginUsername");if(username)username.value="";
+  bnlRenderRememberedAccount();
+}
+function bnlRenderRememberedAccount(){
+  const panel=$("bnlRememberedAccount");
+  const account=bnlGetRememberedAccount();
+  if(!panel)return;
+  panel.classList.toggle("hidden",!account);
+  if(account){
+    const name=$("bnlRememberedName");if(name)name.textContent=account.displayName;
+    const username=$("bnlRememberedUsername");if(username)username.textContent="@"+account.username;
+  }
+}
+function bnlContinueRememberedAccount(){
+  const account=bnlGetRememberedAccount();if(!account)return;
+  switchAuthTab("login");
+  $("loginUsername").value=account.username;
+  $("loginPassword").value="";
+  $("loginPassword").focus();
+}
+function bnlLoginOtherAccount(){
+  switchAuthTab("login");
+  $("loginUsername").value="";
+  $("loginPassword").value="";
+  $("loginUsername").focus();
 }
 
 function switchAuthTab(tab){
@@ -1139,7 +1239,8 @@ function openAuth(){
   }
 
   $("authOverlay")?.classList.add("show");
-  switchAuthTab("signup");
+  switchAuthTab(bnlGetRememberedAccount()?"login":"signup");
+  bnlRenderRememberedAccount();
 }
 
 async function signupLocal(){
@@ -1210,6 +1311,7 @@ async function signupLocal(){
 
   authSession=data.session;
   await loadCurrentProfile();
+  bnlRememberAccount();
 
   setAuthMessage("signupMessage","Tạo tài khoản xong ♡","success");
 
@@ -1245,6 +1347,7 @@ async function loginLocal(){
 
   authSession=data.session;
   await loadCurrentProfile();
+  bnlRememberAccount();
   await loadChatThread();
 
   setAuthMessage("loginMessage","Đăng nhập thành công ♡","success");
@@ -1256,6 +1359,7 @@ async function loginLocal(){
 }
 
 async function logoutSupabase(){
+  bnlRememberAccount();
   if(sb){
     await sb.auth.signOut();
   }
@@ -1287,6 +1391,7 @@ async function loadCurrentProfile(){
     currentProfile=data;
   }
 
+  if(currentProfile)bnlRememberAccount();
   updateAuthButton();
 }
 
@@ -1342,7 +1447,6 @@ async function loadDatabaseCharacters(){
       tags,
       image_folder,
       music_file,
-      ggai_url,
       is_published,
       character_stories (
         background_story,
@@ -1374,7 +1478,7 @@ async function loadDatabaseCharacters(){
       tags:row.tags || [],
       folder:row.image_folder || "",
       music:row.music_file || "",
-      ggai:row.ggai_url || ""
+      ggai:""
     };
 
     characters.push(c);
@@ -1733,7 +1837,6 @@ async function adminAddCharacter(){
       tags,
       image_folder:folder,
       music_file:music,
-      ggai_url:ggai,
       is_published:true,
       created_by:authSession.user.id
     })
@@ -1747,6 +1850,12 @@ async function adminAddCharacter(){
       "error"
     );
     return;
+  }
+
+  if(ggai){
+    const {error:linkError}=await sb.from("character_links")
+      .upsert({character_key:character.id,ggai_url:ggai},{onConflict:"character_key"});
+    if(linkError)console.error("BNL V2: new character link",linkError);
   }
 
   const {error:storyError}=await sb
@@ -1841,6 +1950,31 @@ async function inboxPoll(){
 }
 setInterval(()=>void inboxPoll(),15000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)void inboxPoll();});
+
+// Restore a saved Supabase session when returning to a suspended browser tab.
+// Never store the password or sign in a different account automatically.
+let bnlSessionRestorePending=false;
+async function bnlRestoreSavedSession(){
+  if(bnlSessionRestorePending||!sb||!backendReady||authSession)return;
+  bnlSessionRestorePending=true;
+  try{
+    const {data,error}=await sb.auth.getSession();
+    if(error||!data?.session||authSession)return;
+    authSession=data.session;
+    await loadCurrentProfile();
+    updateAuthButton();
+    await refreshBnlUnlockStatus();
+    await bnlRefreshUnlockedCharacters();
+  }catch(error){
+    console.warn("Could not restore saved session",error);
+  }finally{
+    bnlSessionRestorePending=false;
+  }
+}
+window.addEventListener("pageshow",event=>{
+  if(event.persisted)void bnlRestoreSavedSession();
+});
+
 
 
 /* =========================================================
@@ -2333,6 +2467,7 @@ async function submitReview(){
 
   await loadReviewStats();
   await loadCharacterReviews(currentId);
+  await refreshBnlUnlockStatus();
 
   setTimeout(()=>{
     closeOverlay("reviewOverlay");
@@ -2536,13 +2671,18 @@ async function adminDeleteReview(id){
    ========================================================= */
 async function loadCharacterLinks(){
   if(!sb)return;
-  const {data,error}=await sb.from("character_links").select("character_key,ggai_url");
-  if(error){console.error("character links",error);return;}
+  const {data,error}=await sb.rpc("bnl_link_availability");
+  if(error){
+    console.error("BNL V2: link availability unavailable; install private SQL before deploying V2",error);
+    showToast("Không kiểm tra được trạng thái link. Báo Bông kiểm tra cấu hình nha ♡");
+    return;
+  }
   characterLinkOverrides={};
+  for(const c of characters)c.ggai="";
   for(const row of (data || [])){
-    characterLinkOverrides[row.character_key]=row.ggai_url;
+    characterLinkOverrides[row.character_key]=Boolean(row.available);
     const c=findChar(row.character_key);
-    if(c && row.ggai_url)c.ggai=row.ggai_url;
+    if(c)c.ggai=row.available ? "__BNL_LOCKED__" : "";
   }
   renderAll();
 }
@@ -2556,10 +2696,126 @@ async function loadNotificationCounts(){
   renderAll();
 }
 
-function handleGgaiAction(){
+let bnlFlowerRequest=0;
+let bnlVipUnlimited=false;
+const BNL_VIP_SENTINEL=2147483647;
+function toggleBnlFlowerPanel(force){
+  const panel=document.getElementById("bnlFlowerPanel");
+  const button=document.getElementById("bnlFlowerButton");
+  if(!panel)return;
+  const open=typeof force==="boolean"?force:panel.classList.contains("hidden");
+  panel.classList.toggle("hidden",!open);
+  button?.setAttribute("aria-expanded",String(open));
+  if(open)refreshBnlFlowerHistory();
+}
+async function refreshBnlFlowerHistory(){
+  const list=document.getElementById("bnlFlowerHistory");
+  if(!list)return;
+  const request=++bnlFlowerRequest;
+  const userId=authSession?.user?.id;
+  if(!sb||!userId){list.textContent="Đăng nhập để xem lịch sử nha ♡";return;}
+  list.textContent="Đang tải lịch sử...";
+  const {data,error}=await sb.rpc("bnl_unlock_history");
+  if(request!==bnlFlowerRequest||userId!==authSession?.user?.id)return;
+  if(error){list.textContent="Chưa tải được lịch sử. Thử lại sau nha ♡";return;}
+  const events=Array.isArray(data)?data:[];
+  list.replaceChildren();
+  if(!events.length){list.textContent="Chưa có lịch sử. Khám phá nhân vật đầu tiên nha ♡";return;}
+  for(const item of events){
+    const row=document.createElement("div");row.className="bnl-flower-event";
+    const label=document.createElement("span");
+    const c=findChar(item.character_key);
+    label.textContent=(item.type==="review"?"🌸 +2 · Review ":"🔓 Đã mở · ")+(c?.name||item.character_key||"Nhân vật");
+    const time=document.createElement("time");
+    const d=new Date(item.at);time.textContent=Number.isNaN(d.getTime())?"":d.toLocaleDateString("vi-VN");
+    row.append(label,time);list.appendChild(row);
+  }
+}
+async function refreshBnlUnlockStatus(){
+  const el=document.getElementById("bnlUnlockStatus");
+  const badge=document.getElementById("bnlFlowerCount");
+  const summary=document.getElementById("bnlFlowerSummary");
+  const userId=authSession?.user?.id;
+  if(!sb||!userId){
+    bnlVipUnlimited=false;
+    if(el)el.textContent="🎁 Đăng nhập để nhận 2 lượt mở khóa miễn phí. Feedback hợp lệ: +2 lượt.";
+    if(badge)badge.textContent="2*";
+    if(summary)summary.textContent="Đăng nhập để nhận 2 lượt miễn phí ♡";
+    ++bnlFlowerRequest;
+    const list=document.getElementById("bnlFlowerHistory");if(list)list.textContent="Đăng nhập để xem lịch sử nha ♡";
+    return;
+  }
+  const {data,error}=await sb.rpc("bnl_unlock_balance");
+  if(userId!==authSession?.user?.id)return;
+  bnlVipUnlimited=!error&&Number(data)===BNL_VIP_SENTINEL;
+  if(el)el.textContent=error?"Không tải được lượt mở khóa — báo Bông kiểm tra cấu hình nha ♡":bnlVipUnlimited?"🌸 VIP — Hoa vô hạn ♡":`🎁 Còn ${data} lượt mở khóa • Feedback hợp lệ: +2 lượt`;
+  if(badge)badge.textContent=error?"—":bnlVipUnlimited?"∞":String(data);
+  if(summary)summary.textContent=error?"Không tải được số lượt":bnlVipUnlimited?"Vì bạn là người Bông yêu quý, nên hoa dành cho bạn chẳng bao giờ cạn. Cứ thoải mái khám phá thế giới nhỏ này nhé ♡":"Bạn còn "+data+" 🌸 để mở nhân vật mới";
+  const foot=document.getElementById("bnlFlowerFoot");
+  bnlUpdateProfilePlayButton();
+  if(foot)foot.textContent=bnlVipUnlimited?"🌸 Đặc quyền VIP: mở nhân vật không giới hạn, không trừ hoa · Lịch sử vẫn được lưu ♡":"Review hợp lệ: +2 🌸 · Mở lại nhân vật cũ: không trừ lượt";
+  if(!document.getElementById("bnlFlowerPanel")?.classList.contains("hidden"))refreshBnlFlowerHistory();
+}
+
+
+// Branded confirmation; no browser-native alert/confirm and no literal \\n shown.
+function bnlAskUnlockConfirmation(isVip){
+  return new Promise(resolve=>{
+    const backdrop=document.getElementById("bnlUnlockConfirm");
+    const desc=document.getElementById("bnlConfirmDescription");
+    const yes=document.getElementById("bnlConfirmAccept");
+    const no=document.getElementById("bnlConfirmCancel");
+    if(!backdrop||!desc||!yes||!no){resolve(false);return;}
+    desc.textContent=isVip
+      ? "Bạn là người Bông yêu quý nên có hoa vô hạn ♡\nMở nhân vật này sẽ không mất hoa.\n\nMình cùng chơi nhé?"
+      : "Nếu đây là lần đầu mở nhân vật này, bạn sẽ dùng 1 🌸.\nNhân vật đã mở trước đó sẽ không bị trừ thêm.\n\nBạn muốn chơi ngay chứ?";
+    const previousFocus=document.activeElement;
+    let done=false;
+    const finish=value=>{
+      if(done)return;done=true;
+      backdrop.hidden=true;
+      yes.removeEventListener("click",accept);
+      no.removeEventListener("click",cancel);
+      backdrop.removeEventListener("click",outside);
+      document.removeEventListener("keydown",keyDown,true);
+      if(previousFocus&&typeof previousFocus.focus==="function")previousFocus.focus();
+      resolve(value);
+    };
+    const accept=()=>finish(true);
+    const cancel=()=>finish(false);
+    const outside=e=>{if(e.target===backdrop)finish(false)};
+    const keyDown=e=>{
+      if(e.key==="Escape"){e.preventDefault();finish(false)}
+      if(e.key==="Tab"){
+        const first=no,last=yes;
+        if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+        else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+      }
+    };
+    yes.addEventListener("click",accept);
+    no.addEventListener("click",cancel);
+    backdrop.addEventListener("click",outside);
+    document.addEventListener("keydown",keyDown,true);
+    backdrop.hidden=false;
+    yes.focus();
+  });
+}
+
+async function handleGgaiAction(){
   const c=findChar(currentId);if(!c)return;
-  if(c.ggai){trackBongCharacter("chatbot_open",c);window.open(c.ggai,"_blank","noopener");return;}
-  openNotifyModal();
+  if(!c.ggai){openNotifyModal();return;}
+  if(!sb || !authSession?.user){showToast("Đăng nhập để mở khóa nhân vật nha ♡");openAuth();return;}
+  const accepted=await bnlAskUnlockConfirmation(bnlVipUnlimited);
+  if(!accepted)return;
+  // Open synchronously to avoid browser popup blockers after awaiting Supabase.
+  const tab=window.open("about:blank","_blank");
+  const {data,error}=await sb.rpc("bnl_unlock_character",{p_character_key:currentId});
+  if(error || !data?.url){if(tab)tab.close();showToast(error?.message||"Không mở khóa được. Hãy thử lại ♡");return;}
+  trackBongCharacter("chatbot_open",c);
+  if(tab){tab.opener=null;tab.location.replace(data.url);}else window.location.href=data.url;
+  refreshBnlUnlockStatus();
+  bnlRefreshUnlockedCharacters();
+  showToast(data.already_unlocked?"Nhân vật đã mở khóa từ trước ♡":bnlVipUnlimited?"VIP của Bông mở khóa thành công! Hoa vô hạn ♡":`Mở khóa thành công! Còn ${data.balance} lượt ♡`);
 }
 
 async function openNotifyModal(){
@@ -2625,8 +2881,8 @@ function syncAdminNotifyInfo(){
   const id=$("adminNotifyCharacter")?.value;
   const c=findChar(id);if(!c)return;
   const count=Number(notificationCounts[id] || 0);
-  $("adminNotifyUrl").value=c.ggai || "";
-  $("adminNotifySummary").innerHTML=`<strong>${escapeHTML(c.name)}</strong><br>🔔 ${count} người đang chờ link${c.ggai ? `<br>Link hiện tại: ${escapeHTML(c.ggai)}` : `<br>Chưa có link GGAI.`}`;
+  $("adminNotifyUrl").value="";
+  $("adminNotifySummary").innerHTML=`<strong>${escapeHTML(c.name)}</strong><br>🔔 ${count} người đang chờ link${c.ggai ? `<br>Link đã cấu hình (ẩn để bảo mật).` : `<br>Chưa có link GGAI.`}`;
 }
 
 async function publishCharacterLinkAndNotify(){
@@ -2642,7 +2898,7 @@ async function publishCharacterLinkAndNotify(){
   const response=await fetch(endpoint,{method:"POST",headers:{"Authorization":`Bearer ${session.access_token}`,"apikey":window.BONG_SUPABASE_CONFIG.anonKey,"Content-Type":"application/json"},body:JSON.stringify({characterKey,characterName:c.name,ggaiUrl})});
   let result={};try{result=await response.json();}catch{}
   if(!response.ok){setAuthMessage("adminNotifyMessage",result.error || "Edge Function chưa chạy được.","error");return;}
-  c.ggai=ggaiUrl;characterLinkOverrides[characterKey]=ggaiUrl;
+  c.ggai="__BNL_LOCKED__";characterLinkOverrides[characterKey]=true;
   await loadCharacterLinks();await loadNotificationCounts();
   if(result.emailConfigured===false){
     setAuthMessage("adminNotifyMessage",`Đã lưu link ♡ Có ${result.pending || 0} người đang chờ, nhưng Resend chưa được cấu hình nên chưa gửi mail.`,"success");

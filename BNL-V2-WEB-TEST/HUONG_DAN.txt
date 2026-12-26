@@ -1,0 +1,8 @@
+BNL V2 - WEB TEST, CHI KET NOI STAGING
+
+1. Day la ban web TEST, khong upload de ghi de web chinh.
+2. File supabase-config.js da tro ve BNL-STAGING. Tai khoan BNL chinh KHONG dang nhap duoc o ban nay; dung tai khoan test.
+3. Mo qua web server/hosting rieng (vi du GitHub Pages repo test), khong mo file:// truc tiep.
+4. Hien staging moi co 3 character_links gia: bnl-test-01, bnl-test-02, bnl-test-03. Chua co character hien thi tuong ung tren UI. Phai tao characters gia/ket noi character key de test click-to-unlock.
+5. Bang character_notifications va cac RPC khac cua web goc chua duoc migrate sang staging; mot so chuc nang ngoai unlock co the bao loi.
+6. KHONG su dung goi nay de deploy production. Can kiem thu browser, chinh RLS/SQL, migrate du lieu cu va thong bao trien khai.
