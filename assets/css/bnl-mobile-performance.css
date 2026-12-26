@@ -1,0 +1,46 @@
+/* BNL mobile layout + paint performance patch, 2026-12-27 */
+@media (max-width: 700px) {
+  html,body {max-width:100%;overflow-x:clip}
+  html[data-noel] .hero,html[data-fam=garden] .hero{
+    min-height:0!important;padding:72px 16px 22px!important;
+    overflow:hidden!important;
+  }
+  html[data-noel] .hero h1,html[data-fam=garden] .hero h1{
+    position:relative!important;z-index:2!important;
+    max-width:100%!important;width:100%!important;
+    min-height:0!important;padding:0!important;margin:0 0 18px!important;
+    font-size:clamp(23px,6vw,30px)!important;line-height:1.28!important;
+    overflow-wrap:break-word;
+  }
+  html[data-noel] .noel-globe,html[data-fam=garden] .noel-globe{
+    position:relative!important;display:block!important;
+    top:auto!important;right:auto!important;bottom:auto!important;
+    width:min(54%,190px)!important;max-width:190px!important;
+    margin:0 auto 16px!important;filter:none!important;
+    transform:none!important;
+  }
+  html[data-noel] .hero-random,html[data-noel] .search,
+  html[data-fam=garden] .hero-random,html[data-fam=garden] .search{
+    position:relative!important;z-index:2!important;
+    width:100%!important;max-width:100%!important;
+    box-sizing:border-box!important;
+    backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  }
+  html[data-noel] .hero-random{margin:12px 0!important}
+  html[data-noel] .hero-random-title{font-size:clamp(19px,5.5vw,25px)!important}
+  html[data-noel] .hero-random-button{max-width:100%!important}
+  html[data-noel] .search{margin-top:12px!important}
+  html[data-fam=garden] :is(.panel,.hero-random,.search,.empty),
+  html[data-noel] :is(.panel,.hero-random,.search,.empty){
+    backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  }
+  html[data-noel] .g-flake,html[data-fam=garden] .g-flake{
+    animation:none!important;
+  }
+  .card-photo-v12{content-visibility:auto}
+  .category-section{scroll-margin-bottom:115px}
+  body{padding-bottom:max(100px,env(safe-area-inset-bottom))!important}
+}
+@media (prefers-reduced-motion:reduce){
+  html[data-noel] .g-flake{animation:none!important}
+}

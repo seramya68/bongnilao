@@ -1,0 +1,53 @@
+/* BNL Scroll Boost — mobile paint optimizations.
+   Keep the existing theme and controls; reduce decorative work on touch screens. */
+@media (max-width: 768px), (pointer: coarse) {
+  /* Static bokeh/rays look the same without perpetual repaints. */
+  html[data-noel] body::before,
+  html[data-noel] body::after {
+    animation: none !important;
+    -webkit-animation: none !important;
+  }
+  /* Decorative SVGs run forever otherwise. */
+  html[data-noel] :is(.tw,.g-flake,.g-duck,.rip,.sl,.sunrays,.zz) {
+    animation: none !important;
+    -webkit-animation: none !important;
+  }
+  /* The canvas is already paused in bong-garden.js on touch devices.
+     Skip its fullscreen compositing layer entirely. */
+  html[data-noel] #noelSnow { display: none !important; }
+
+  /* Avoid repeated backdrop sampling while scrolling on iOS Safari. */
+  html[data-noel] :is(.category-badge-v12,.fav-btn-v12,.profile-category-float-v12,
+    .modal-head,.reader-tools,.overlay,.bnl-confirm-backdrop),
+  html[data-fam=garden] :is(.category-badge-v12,.fav-btn-v12,.profile-category-float-v12,
+    .modal-head,.reader-tools,.overlay,.bnl-confirm-backdrop),
+  :is(.category-badge-v12,.fav-btn-v12,.profile-category-float-v12) {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* The bows are decorative; their drop shadows cost extra paint. */
+  html[data-noel] .card.card-v12::before {
+    filter: none !important;
+    -webkit-filter: none !important;
+  }
+  /* Prevent sticky hover effects on touch devices. */
+  html[data-noel] .card.card-v12:hover,
+  html[data-fam=garden] .card.card-v12:hover,
+  .card.card-v12:hover {
+    transform: none !important;
+  }
+  html[data-noel] .card.card-v12:hover .card-photo-v12,
+  .card.card-v12:hover .card-photo-v12 {
+    transform: none !important;
+  }
+  .card-photo-v12 { transition: none !important; }
+}
+/* Honor accessibility preference on desktop as well. */
+@media (prefers-reduced-motion: reduce) {
+  html[data-noel] body::before,
+  html[data-noel] body::after,
+  html[data-noel] :is(.g-duck,.rip,.sl,.sunrays,.tw,.g-flake,.zz) {
+    animation: none !important;
+  }
+}

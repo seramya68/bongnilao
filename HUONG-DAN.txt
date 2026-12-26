@@ -1,4 +1,1 @@
-Thay assets/js/app.js trong GitHub bằng file cùng đường dẫn trong ZIP.
-Sửa: nhận category Nhà Nội/Nhà Ngoại; hiển thị số người chờ link dưới thẻ khi chưa có link.
-Không sửa Supabase, hoa, VIP, review.
-Lưu ý: số đếm cần RPC get_character_notification_counts hoạt động.
+Copy index.html vao D:\BNL\index.html; app.js vao D:\BNL\assets\js\app.js; bnl-mobile-performance.css vao D:\BNL\assets\css\. Khong xoa file khac. Sau do git add . && git commit -m "Fix mobile layout and image loading" && git push. Kiem tra tren iPhone sau khi Pages deploy. Day la patch chua duoc test truc tiep tren Safari.

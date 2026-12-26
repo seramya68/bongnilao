@@ -421,6 +421,7 @@ function cardHTML(c){
       <div class="card-photo-wrap card-photo-wrap-v12" onclick="openProfile('${c.id}')">
         <img
           class="card-photo card-photo-v12"
+          loading="lazy" decoding="async"
           src="${imgPath(c,"profile.jpg")}"
           alt="${escapeHTML(c.name)}"
           onerror="fallbackImage(this)"
