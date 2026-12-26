@@ -1,0 +1,46 @@
+/* BNL Garden mobile paint-lite patch · 2026-12-27
+   This file does not change character images, JS, data, links, flowers,
+   login or account/review behaviour.
+   Keep existing Noel/Garden decorations: only reduce costly repaint layers.
+*/
+@media (max-width: 768px), (pointer: coarse) {
+  /* Fixed full-screen gradients used to animate continuously while scrolling.
+     Keep their appearance, but paint them as static layers on phones. */
+  html[data-fam="garden"] body::before,
+  html[data-fam="garden"] body::after {
+    animation: none !important;
+    -webkit-animation: none !important;
+  }
+
+  /* Keep the hero's lively ducks/flowers, but don't animate decorative
+     SVGs in the sidebar/footer as the user scrolls through the cards. */
+  html[data-fam="garden"] .noel-side :is(.g-duck,.sl,.rip,.sunrays,.tw,.g-flake,.zz),
+  html[data-fam="garden"] .noel-foot :is(.g-duck,.sl,.rip,.sunrays,.tw,.g-flake,.zz) {
+    animation: none !important;
+    -webkit-animation: none !important;
+  }
+
+  /* Avoid Safari repeatedly compositing many translucent panels. */
+  html[data-fam="garden"] :is(.panel,.hero-random,.search,.empty),
+  html[data-noel] :is(.panel,.hero-random,.search,.empty) {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Large layered shadows are relatively expensive across dozens of cards.
+     Preserve the card's border, shape, image, bouquet and layout. */
+  html[data-fam="garden"] .card.card-v12 {
+    box-shadow: 0 2px 12px -5px rgba(70,30,48,.23) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  html[data-fam="garden"] .card-photo-v12 {
+    box-shadow: 0 0 0 1px var(--gold) !important;
+  }
+
+  /* Don't add an extra content-visibility layer to individual IMG elements
+     (some WebKit versions handle replaced elements inconsistently). */
+  html[data-fam="garden"] .card-photo-v12 {
+    content-visibility: visible !important;
+  }
+}
