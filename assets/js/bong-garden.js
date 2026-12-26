@@ -185,8 +185,10 @@ const side=add($('.sidebar'),'div','noel-only noel-side'),foot=add($('.main'),'d
 const rb=document.createElement('button');rb.className='noel-only noel-read';rb.type='button';$('.reader-right-tools').prepend(rb);
 let mode='bow',curDark=0,raf=0,flakes=[],W=0,H=0,sprite,lastFrame=0;
 const lowPower=matchMedia('(max-width: 768px), (pointer: coarse)').matches;
-const frameGap=lowPower?100:66; // Reduced continuous canvas load: 10fps mobile / 15fps desktop
-const canAnimate=()=>!calm&&!lowPower&&!document.hidden&&mode!=='bow';
+const frameGap=lowPower?100:66; // Phone: no continuous canvas; laptop: at most 15fps while idle near hero.
+let bnlHeroVisible=true, bnlScrolling=false, bnlModalOpen=false;
+const canAnimate=()=>!calm&&!lowPower&&!document.hidden&&mode!=='bow'
+  &&bnlHeroVisible&&!bnlScrolling&&!bnlModalOpen;
 function stopParticles(){if(raf)cancelAnimationFrame(raf);raf=0;cx.clearRect(0,0,W,H)}
 function resumeParticles(){if(canAnimate()&&!raf){lastFrame=0;raf=requestAnimationFrame(tick)}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopParticles();else resumeParticles()});
@@ -232,6 +234,46 @@ document.addEventListener('click',e=>{if(e.target.closest('.fav-btn,.profile-hea
 let pointerPending=false,pointerEvent=null;
 document.addEventListener('pointermove',e=>{if(lowPower||mode==='bow')return;pointerEvent=e;if(pointerPending)return;pointerPending=true;requestAnimationFrame(()=>{pointerPending=false;const ev=pointerEvent;if(!ev)return;const w=ev.target.closest?.('.card-photo-wrap-v12');if(w){const r=w.getBoundingClientRect();w.style.setProperty('--mx',ev.clientX-r.left+'px');w.style.setProperty('--my',ev.clientY-r.top+'px')}})},{passive:true});
 let tm;addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(mode!=='bow'){size();hang()}},150)});
+/* BNL Super Smooth: stop background painting when it cannot benefit the user.
+   Keep decorations visible; restore the canvas when the top of the page is idle. */
+const bnlHtml=document.documentElement;
+const bnlOverlays=[...document.querySelectorAll('.overlay, .welcome-overlay')];
+function bnlSyncModal(){
+  bnlModalOpen=bnlOverlays.some(el=>
+    el.classList.contains('show') ||
+    (el.classList.contains('welcome-overlay')&&!el.classList.contains('hidden'))
+  );
+  bnlHtml.classList.toggle('bnl-modal-active',bnlModalOpen);
+  bnlHtml.classList.toggle('bnl-reading',!!document.querySelector('#readerOverlay.show'));
+  if(bnlModalOpen)stopParticles();else resumeParticles();
+}
+const bnlOverlayObserver=new MutationObserver(bnlSyncModal);
+bnlOverlays.forEach(el=>bnlOverlayObserver.observe(el,{attributes:true,attributeFilter:['class']}));
+bnlSyncModal();
+
+if('IntersectionObserver' in window){
+  const bnlHeroObserver=new IntersectionObserver(entries=>{
+    bnlHeroVisible=entries.some(entry=>entry.isIntersecting);
+    if(!bnlHeroVisible)stopParticles();else resumeParticles();
+  },{rootMargin:'100px 0px 100px 0px',threshold:0});
+  bnlHeroObserver.observe(hero);
+}
+
+let bnlScrollEndTimer=0;
+document.addEventListener('scroll',()=>{
+  if(!bnlScrolling){
+    bnlScrolling=true;
+    bnlHtml.classList.add('bnl-scrolling');
+    stopParticles();
+  }
+  clearTimeout(bnlScrollEndTimer);
+  bnlScrollEndTimer=setTimeout(()=>{
+    bnlScrolling=false;
+    bnlHtml.classList.remove('bnl-scrolling');
+    resumeParticles();
+  },220);
+},{passive:true,capture:true});
+
 let saved;try{saved=localStorage.getItem('bongThemeV2')}catch(e){}
 set(saved==='moon'?'moon':'bloom');
 })();

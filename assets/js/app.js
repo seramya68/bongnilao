@@ -1934,7 +1934,11 @@ $("chatInput")?.addEventListener("keydown",e=>{
   if(e.key==="Enter"&&!e.isComposing)sendChat();
 });
 
-$("searchInput")?.addEventListener("input",renderAll);
+let bnlSearchRenderTimer=0;
+$("searchInput")?.addEventListener("input",()=>{
+  clearTimeout(bnlSearchRenderTimer);
+  bnlSearchRenderTimer=setTimeout(renderAll,120);
+});
 
 renderAll();
 saveFavorites();
@@ -1944,7 +1948,7 @@ updateAuthButton();
 initSupabase();
 // Poll only while visible; no Realtime publication or extra service required.
 async function inboxPoll(){
-  if(document.hidden||!sb||!inboxUserId())return;
+  if(document.hidden||!sb||!inboxUserId()||$("readerOverlay")?.classList.contains("show"))return;
   if(inboxActive())await renderAdminMessages();
   else if(inboxChatOpen()&&!isAdminSession())await loadChatThread();
   else await inboxRefreshBadge();

@@ -1,0 +1,66 @@
+/* BNL Super Smooth · iPhone / Android / laptop · 2026-12-27
+   No image/character/flower/account/story data changes.
+   The animated theme wakes up when the visitor stops scrolling. */
+
+/* The reader is its own scrollable layer. Remove GPU-expensive live blur
+   behind the layer so long stories are cheap to scroll on Safari and Chrome. */
+/* All full-screen profile/reader popups: eliminate costly background blur. */
+.overlay.show {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background: rgba(35,19,24,.73) !important;
+}
+#readerOverlay .modal {
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.overlay.show .modal-head,
+#readerOverlay .reader-tools {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+#readerOverlay .modal-head {
+  background: rgba(255,255,255,.985);
+}
+
+/* Pause decorative animation only while reading, in a popup, or scrolling.
+   Shapes, flowers, colors, cover art and layout remain untouched. */
+html.bnl-scrolling[data-noel] body::before,
+html.bnl-scrolling[data-noel] body::after,
+html.bnl-modal-active[data-noel] body::before,
+html.bnl-modal-active[data-noel] body::after,
+html.bnl-scrolling[data-fam="garden"] body::before,
+html.bnl-scrolling[data-fam="garden"] body::after,
+html.bnl-modal-active[data-fam="garden"] body::before,
+html.bnl-modal-active[data-fam="garden"] body::after {
+  animation-play-state: paused !important;
+  -webkit-animation-play-state: paused !important;
+}
+html.bnl-scrolling .noel-side *,
+html.bnl-scrolling .noel-foot *,
+html.bnl-modal-active .noel-side *,
+html.bnl-modal-active .noel-foot *,
+html.bnl-modal-active .noel-garland *,
+html.bnl-modal-active .noel-globe * {
+  animation-play-state: paused !important;
+  -webkit-animation-play-state: paused !important;
+}
+
+/* On desktop, heavy panel blur can still cause compositing work
+   while reading and while traversing a long gallery. */
+@media (min-width: 769px) {
+  html[data-fam="garden"] :is(.panel,.hero-random,.search,.empty) {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+/* Respect the visitor's operating-system motion preference. */
+@media (prefers-reduced-motion: reduce) {
+  #noelSnow { display: none !important; }
+  html[data-noel] body::before,
+  html[data-noel] body::after {
+    animation: none !important;
+    -webkit-animation: none !important;
+  }
+}
