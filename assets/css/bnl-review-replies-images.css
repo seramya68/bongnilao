@@ -103,3 +103,60 @@
   border-color:rgba(227,204,175,.32);
 }
 .bnl-review-thumb{border-color:rgba(227,204,175,.32)}
+
+/* BNL safe Claude refinements — append-only, scoped; preserve layout/navigation. */
+/* Reader: improve dark palette only when dark mode is explicitly active. */
+html[data-dk] #readerOverlay .modal-head {
+  background:#232b23 !important;
+  border-bottom:1px solid rgba(227,204,175,.28) !important;
+}
+html[data-dk] #readerTitle { color:#f4bbcd !important; }
+
+/* Owner's official review response: readable on dark backgrounds. */
+html[data-dk] .public-review-reply-text { color:#f4e7de !important; }
+html[data-dk] .public-review-reply-head { color:#f4bbcd !important; }
+
+/* The previous review patch had unscoped dark overrides. Explicitly restore light mode. */
+html:not([data-dk]) .bnl-review-thread {
+  color:#38252d;
+  border-top-color:#efc9d6;
+}
+html:not([data-dk]) .bnl-reply-toggle {color:#9a2848;}
+html:not([data-dk]) .bnl-reply-panel {border-left-color:#efc9d6;}
+html:not([data-dk]) .bnl-reply-item {
+  background:#fde9ee !important;
+  border:1px solid #efc9d6 !important;
+  color:#38252d !important;
+}
+html:not([data-dk]) .bnl-reply-item *:not(button):not(small) {color:inherit;}
+html:not([data-dk]) .bnl-reply-item small {color:#775561 !important;}
+html:not([data-dk]) .bnl-reply-item button {color:#9a2848 !important;}
+html:not([data-dk]) .bnl-reply-empty {color:#775561;}
+html:not([data-dk]) .bnl-reply-compose textarea {
+  background:#fffafa !important;
+  border:1px solid #efc9d6 !important;
+  color:#38252d !important;
+}
+html:not([data-dk]) .bnl-reply-compose textarea::placeholder {color:#806371;opacity:1;}
+html:not([data-dk]) .bnl-reply-compose button {background:#9a2848 !important;color:white !important;}
+html:not([data-dk]) .bnl-review-upload {
+  background:#fff7fa !important;
+  color:#38252d;
+  border-color:#d99bb0;
+}
+html:not([data-dk]) .bnl-review-upload label {color:#9a2848 !important;}
+html:not([data-dk]) .bnl-review-upload p,
+html:not([data-dk]) .bnl-review-upload input {color:#775561 !important;}
+html:not([data-dk]) .bnl-review-upload input::file-selector-button {
+  background:#fde9ee;color:#38252d;border:1px solid #efc9d6;
+}
+html:not([data-dk]) .bnl-chat-image-grid .bnl-chat-image-button {
+  background:#fde9ee !important;
+  border-color:#efc9d6 !important;
+}
+html:not([data-dk]) .bnl-review-thumb {border-color:#efc9d6;}
+
+/* Welcome CTA: keep original positioning to avoid covering the welcome text. */
+/* Mobile nav and topbar: preserve site's existing responsive rules.
+   Forced six-column nav and min-width:max-content were intentionally omitted:
+   at 320px they can clip labels or push actions out of view. */
