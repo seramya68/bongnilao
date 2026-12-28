@@ -10,9 +10,22 @@
 .bnl-reply-compose{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .bnl-reply-compose textarea{flex:1 1 200px;min-width:0;border:1px solid #ead1db;border-radius:10px;padding:10px;font:inherit;resize:vertical}
 .bnl-reply-compose button{align-self:end;border:0;border-radius:10px;background:#9a2848;color:#fff;padding:11px 15px;font-weight:700;cursor:pointer}
-.bnl-chat-image-grid,.bnl-review-image-preview{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
-.bnl-chat-image-button{padding:0;border:1px solid #eed3de;background:#fff;border-radius:10px;overflow:hidden;cursor:zoom-in;width:94px;height:126px}
-.bnl-chat-image-button img{width:100%;height:100%;object-fit:cover;display:block}
+/* Chat screenshots: side-by-side, never crop content */
+.bnl-chat-image-grid{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ align-items:start;gap:12px;width:100%;margin:14px 0;
+}
+.bnl-review-image-preview{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+.bnl-chat-image-grid .bnl-chat-image-button{
+ box-sizing:border-box;display:flex;align-items:center;justify-content:center;
+ width:100%;min-width:0;height:auto;min-height:140px;padding:6px;margin:0;
+ border:1px solid #eed3de;background:#fff;border-radius:12px;
+ overflow:hidden;cursor:zoom-in;
+}
+.bnl-chat-image-grid .bnl-chat-image-button img{
+ display:block;width:100%;height:auto;max-height:430px;
+ object-fit:contain;object-position:center top;border-radius:7px;
+}
 .bnl-review-upload{margin:16px 0;padding:12px;border:1px dashed #d99bb0;border-radius:14px;background:#fff9fb}
 .bnl-review-upload label{display:block;font-weight:700;color:#9a2848;margin-bottom:6px}
 .bnl-review-upload p{font-size:12px;color:#8d6f7d;line-height:1.5;margin:5px 0 10px}
@@ -23,4 +36,10 @@
 .bnl-review-image-overlay{position:fixed;inset:0;z-index:999999;background:rgba(20,10,20,.91);display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
 .bnl-review-image-overlay img{max-width:96vw;max-height:92vh;object-fit:contain}
 .bnl-review-image-overlay button{position:absolute;top:15px;right:20px;color:#fff;background:transparent;border:0;font-size:36px;cursor:pointer}
-@media(max-width:600px){.bnl-chat-image-button{width:78px;height:108px}.bnl-reply-panel{padding-left:8px}.bnl-reply-compose button{width:100%}}
+@media(max-width:600px){
+ .bnl-chat-image-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .bnl-chat-image-grid .bnl-chat-image-button{min-height:100px;padding:4px}
+ .bnl-chat-image-grid .bnl-chat-image-button img{max-height:380px}
+ .bnl-reply-panel{padding-left:8px}
+ .bnl-reply-compose button{width:100%}
+}
