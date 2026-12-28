@@ -55,6 +55,7 @@
 <link rel="stylesheet" href="assets/css/bnl-mobile-performance.css?v=20261227-1">
 <link rel="stylesheet" href="assets/css/bnl-garden-mobile-lite.css?v=20261227-2">
 <link rel="stylesheet" href="assets/css/bnl-super-smooth.css?v=20261227-1">
+  <link rel="stylesheet" href="assets/css/bnl-review-replies-images.css?v=20261228">
 </head>
 
 <body>
@@ -488,6 +489,13 @@
           <span>Mong Bông cải thiện gì?</span>
           <textarea id="reviewImprovement" maxlength="800" rows="3" placeholder="Có đoạn nào hơi nhanh, hơi OOC hay muốn thêm gì thì ghi ở đây nha."></textarea>
         </label>
+
+        <div class="bnl-review-upload">
+          <label for="bnlReviewImageInput">📸 Ảnh chat yêu thích (tối đa 3 ảnh)</label>
+          <p>Ảnh sẽ hiển thị công khai cùng review. Nhớ che thông tin riêng tư trước khi đăng nha ♡</p>
+          <input id="bnlReviewImageInput" type="file" accept="image/*" multiple onchange="bnlChooseReviewImages(this)">
+          <div id="bnlReviewImagePreview" class="bnl-review-image-preview"></div>
+        </div>
 
         <div class="review-submit-row">
           <button class="review-submit" onclick="submitReview()">Đăng đánh giá ♡</button>

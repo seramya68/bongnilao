@@ -10,6 +10,10 @@ let currentMusicCharacterId = null;
 
 let reviewStats = {};
 let currentProfileReviews = [];
+let bnlReviewReplies = [];
+let bnlReviewImages = [];
+let bnlPendingReviewImages = [];
+const BNL_REVIEW_BUCKET = "bnl-review-images";
 let myCurrentReview = null;
 let notificationCounts = {};
 let characterLinkOverrides = {};
@@ -2228,6 +2232,17 @@ async function loadCharacterReviews(characterKey){
   }
 
   currentProfileReviews=data || [];
+  const ids=currentProfileReviews.map(r=>r.id);
+  bnlReviewReplies=[];
+  bnlReviewImages=[];
+  if(ids.length){
+    const [repliesResult,imagesResult]=await Promise.all([
+      sb.from("bnl_review_replies").select("id,review_id,user_id,display_name,body,created_at").in("review_id",ids).order("created_at",{ascending:true}).limit(300),
+      sb.from("bnl_review_images").select("id,review_id,user_id,storage_path,created_at").in("review_id",ids).order("created_at",{ascending:true}).limit(90)
+    ]);
+    if(!repliesResult.error)bnlReviewReplies=repliesResult.data || [];
+    if(!imagesResult.error)bnlReviewImages=imagesResult.data || [];
+  }
   renderPublicReviewList();
 
   myCurrentReview=
@@ -2292,6 +2307,14 @@ function renderPublicReviewList(){
           : ""
         }
 
+        ${bnlReviewImages.filter(i=>i.review_id===r.id).slice(0,3).map(i=>{
+          const url=sb.storage.from(BNL_REVIEW_BUCKET).getPublicUrl(i.storage_path).data.publicUrl;
+          return `<button type="button" class="bnl-chat-image-button" onclick="bnlOpenReviewImage('${encodeURIComponent(url)}')" aria-label="Xem ảnh chat"><img src="${escapeHTML(url)}" alt="Ảnh chat trong review" loading="lazy" decoding="async"></button>`;
+        }).length ? `<div class="bnl-chat-image-grid">${bnlReviewImages.filter(i=>i.review_id===r.id).slice(0,3).map(i=>{
+          const url=sb.storage.from(BNL_REVIEW_BUCKET).getPublicUrl(i.storage_path).data.publicUrl;
+          return `<button type="button" class="bnl-chat-image-button" onclick="bnlOpenReviewImage('${encodeURIComponent(url)}')" aria-label="Xem ảnh chat"><img src="${escapeHTML(url)}" alt="Ảnh chat trong review" loading="lazy" decoding="async"></button>`;
+        }).join("")}</div>` : ""}
+
         ${
           (r.admin_reply || "").trim()
           ? `<div class="public-review-reply">
@@ -2300,9 +2323,109 @@ function renderPublicReviewList(){
             </div>`
           : ""
         }
+        <div class="bnl-review-thread">
+          <button type="button" class="bnl-reply-toggle" onclick="bnlToggleReply('${r.id}')">💬 ${bnlReviewReplies.filter(x=>x.review_id===r.id).length} trả lời · Viết trả lời</button>
+          <div class="bnl-reply-panel hidden" id="bnlReply_${r.id}">
+            <div class="bnl-reply-items">${bnlReviewReplies.filter(x=>x.review_id===r.id).map(x=>`
+              <div class="bnl-reply-item"><div><strong>${escapeHTML(x.display_name)}</strong> <small>${new Date(x.created_at).toLocaleDateString('vi-VN')}</small></div>
+              <div>${escapeHTML(x.body)}</div>
+              ${authSession?.user?.id===x.user_id || isAdminSession() ? `<button type="button" onclick="bnlDeleteReply('${x.id}')">Xóa</button>` : ""}
+              </div>`).join("") || '<p class="bnl-reply-empty">Chưa có câu trả lời nào ♡</p>'}</div>
+            ${authSession?.user ? `<div class="bnl-reply-compose"><textarea id="bnlReplyText_${r.id}" maxlength="500" rows="2" placeholder="Trả lời review này... (tối đa 500 ký tự)"></textarea><button type="button" onclick="bnlSendReply('${r.id}')">Gửi ♡</button></div>` : '<p class="bnl-reply-empty">Đăng nhập để trả lời nha ♡</p>'}
+          </div>
+        </div>
       </article>
     `;
   }).join("");
+}
+
+function bnlToggleReply(id){
+  document.getElementById('bnlReply_'+id)?.classList.toggle('hidden');
+}
+async function bnlSendReply(reviewId){
+  if(!sb || !authSession?.user){showToast('Đăng nhập để trả lời nha ♡');return;}
+  const field=document.getElementById('bnlReplyText_'+reviewId);
+  const body=field?.value.trim();
+  if(!body || body.length>500){showToast('Viết từ 1 đến 500 ký tự nha ♡');return;}
+  const {error}=await sb.from('bnl_review_replies').insert({review_id:reviewId,user_id:authSession.user.id,display_name:(currentProfile?.display_name || currentProfile?.username || 'Người dùng').slice(0,100),body});
+  if(error){showToast('Chưa gửi được: '+error.message);return;}
+  const opened=reviewId;
+  await loadCharacterReviews(currentId);
+  document.getElementById('bnlReply_'+opened)?.classList.remove('hidden');
+}
+async function bnlDeleteReply(id){
+  if(!authSession?.user || !confirm('Xóa câu trả lời này?'))return;
+  const {error}=await sb.from('bnl_review_replies').delete().eq('id',id);
+  if(error){showToast('Chưa xóa được trả lời');return;}
+  await loadCharacterReviews(currentId);
+}
+function bnlOpenReviewImage(encoded){
+  const url=decodeURIComponent(encoded);
+  const overlay=document.createElement('div');
+  overlay.className='bnl-review-image-overlay';
+  overlay.setAttribute('role','dialog');
+  overlay.setAttribute('aria-label','Xem ảnh chat');
+  overlay.innerHTML=`<button type="button" aria-label="Đóng ảnh">×</button><img alt="Ảnh chat phóng to" src="${escapeHTML(url)}">`;
+  overlay.addEventListener('click',()=>overlay.remove());
+  document.body.appendChild(overlay);
+}
+function bnlRenderImageDraft(){
+  const area=document.getElementById('bnlReviewImagePreview');
+  if(!area)return;
+  const existing=bnlReviewImages.filter(x=>x.review_id===myCurrentReview?.id);
+  area.innerHTML=existing.map(x=>{
+    const url=sb.storage.from(BNL_REVIEW_BUCKET).getPublicUrl(x.storage_path).data.publicUrl;
+    return `<div class="bnl-review-thumb"><img src="${escapeHTML(url)}" loading="lazy" alt="Ảnh chat đã đăng"><button type="button" onclick="bnlRemoveSavedImage('${x.id}')" aria-label="Xóa ảnh">×</button></div>`;
+  }).join('')+bnlPendingReviewImages.map((x,i)=>`<div class="bnl-review-thumb"><img src="${x.preview}" alt="Ảnh chat mới"><button type="button" onclick="bnlRemovePendingImage(${i})" aria-label="Bỏ ảnh">×</button></div>`).join('');
+  const input=document.getElementById('bnlReviewImageInput');
+  if(input)input.disabled=existing.length+bnlPendingReviewImages.length>=3;
+}
+function bnlRemovePendingImage(i){
+  URL.revokeObjectURL(bnlPendingReviewImages[i].preview);
+  bnlPendingReviewImages.splice(i,1);
+  bnlRenderImageDraft();
+}
+async function bnlRemoveSavedImage(id){
+  if(!confirm('Xóa ảnh chat này khỏi review?'))return;
+  const item=bnlReviewImages.find(x=>x.id===id);
+  if(!item || item.user_id!==authSession?.user?.id)return;
+  const {error}=await sb.from('bnl_review_images').delete().eq('id',id).eq('user_id',authSession.user.id);
+  if(error){showToast('Chưa xóa được ảnh');return;}
+  await sb.storage.from(BNL_REVIEW_BUCKET).remove([item.storage_path]);
+  bnlReviewImages=bnlReviewImages.filter(x=>x.id!==id);
+  bnlRenderImageDraft();
+}
+async function bnlCompressChatImage(file){
+  if(!file.type.startsWith('image/'))throw Error('Chỉ chọn ảnh nha ♡');
+  if(file.size>12*1024*1024)throw Error('Ảnh gốc tối đa 12 MB nha ♡');
+  const bitmap=await createImageBitmap(file);
+  const scale=Math.min(1,1200/Math.max(bitmap.width,bitmap.height));
+  const canvas=document.createElement('canvas');
+  canvas.width=Math.max(1,Math.round(bitmap.width*scale));
+  canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+  canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);
+  bitmap.close?.();
+  let quality=.84,blob;
+  do{
+    blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',quality));
+    quality-=.1;
+  }while(blob && blob.size>950000 && quality>=.34);
+  if(!blob || blob.size>1048576)throw Error('Ảnh vẫn quá lớn, chọn ảnh nhỏ hơn nha ♡');
+  return blob;
+}
+async function bnlChooseReviewImages(input){
+  const existing=bnlReviewImages.filter(x=>x.review_id===myCurrentReview?.id).length;
+  const room=3-existing-bnlPendingReviewImages.length;
+  const files=Array.from(input.files || []);
+  input.value='';
+  if(files.length>room){showToast('Mỗi review tối đa 3 ảnh nha ♡');return;}
+  for(const file of files){
+    try{
+      const blob=await bnlCompressChatImage(file);
+      bnlPendingReviewImages.push({blob,preview:URL.createObjectURL(blob)});
+    }catch(e){showToast(e.message);}
+  }
+  bnlRenderImageDraft();
 }
 
 function resetReviewDraft(){
@@ -2316,6 +2439,9 @@ function resetReviewDraft(){
   $("reviewComment").value="";
   $("reviewTips").value="";
   $("reviewImprovement").value="";
+  bnlPendingReviewImages.forEach(x=>URL.revokeObjectURL(x.preview));
+  bnlPendingReviewImages=[];
+  bnlRenderImageDraft();
   setAuthMessage("reviewMessage","");
 }
 
@@ -2367,6 +2493,7 @@ async function openReviewModal(){
   }
 
   $("reviewOverlay").classList.add("show");
+  bnlRenderImageDraft();
   renderHeartPickers();
 }
 
@@ -2456,7 +2583,7 @@ async function submitReview(){
     ? sb.from("character_reviews").update(payload)
         .eq("id",myCurrentReview.id).eq("user_id",authSession.user.id)
     : sb.from("character_reviews").insert(payload);
-  const {error}=await query;
+  const {data:savedRows,error}=await query.select('id');
 
   if(error){
     console.error("review upsert",error);
@@ -2468,7 +2595,21 @@ async function submitReview(){
     return;
   }
 
-  setAuthMessage("reviewMessage","Đã đăng đánh giá ♡","success");
+  const reviewId=savedRows?.[0]?.id || myCurrentReview?.id;
+  let uploadFailures=0;
+  if(reviewId && bnlPendingReviewImages.length){
+    setAuthMessage('reviewMessage','Đang tải ảnh chat lên...');
+    for(const item of bnlPendingReviewImages){
+      const path=`${authSession.user.id}/${reviewId}/${crypto.randomUUID()}.webp`;
+      const uploaded=await sb.storage.from(BNL_REVIEW_BUCKET).upload(path,item.blob,{contentType:'image/webp',upsert:false,cacheControl:'31536000'});
+      if(uploaded.error){uploadFailures++;continue;}
+      const added=await sb.from('bnl_review_images').insert({review_id:reviewId,user_id:authSession.user.id,storage_path:path});
+      if(added.error){uploadFailures++;await sb.storage.from(BNL_REVIEW_BUCKET).remove([path]);}
+    }
+  }
+  bnlPendingReviewImages.forEach(x=>URL.revokeObjectURL(x.preview));
+  bnlPendingReviewImages=[];
+  setAuthMessage('reviewMessage',uploadFailures ? `Review đã lưu nhưng ${uploadFailures} ảnh chưa tải được.` : 'Đã đăng đánh giá ♡',uploadFailures?'error':'success');
 
   await loadReviewStats();
   await loadCharacterReviews(currentId);
@@ -2476,7 +2617,7 @@ async function submitReview(){
 
   setTimeout(()=>{
     closeOverlay("reviewOverlay");
-    showToast("Review lên sóng rồi ♡");
+    showToast(uploadFailures ? 'Review đã lên, có ảnh chưa tải được ♡' : 'Review lên sóng rồi ♡');
   },450);
 }
 
