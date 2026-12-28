@@ -43,3 +43,63 @@
  .bnl-reply-panel{padding-left:8px}
  .bnl-reply-compose button{width:100%}
 }
+
+/* Dark Garden theme — match BNL review cards, readable in all states. */
+.bnl-review-thread{
+  border-top:1px solid rgba(225,203,163,.38);
+  color:#f3e6dc;
+}
+.bnl-reply-toggle{
+  color:#d66b93;
+  background:transparent;
+  font-weight:700;
+}
+.bnl-reply-toggle:hover{color:#f3a7c2}
+.bnl-reply-panel{border-left:2px solid rgba(215,155,176,.62)}
+.bnl-reply-item{
+  background:#252c24 !important;
+  border:1px solid rgba(226,199,169,.23) !important;
+  color:#f4e7de !important;
+  box-shadow:none;
+}
+.bnl-reply-item *:not(button):not(small){color:inherit}
+.bnl-reply-item small{color:#cdbbb2 !important}
+.bnl-reply-item button{
+  color:#f1a5bc !important;
+  background:transparent !important;
+}
+.bnl-reply-empty{color:#c8b9b2}
+.bnl-reply-compose textarea{
+  background:#20291f !important;
+  color:#f6e9e0 !important;
+  border:1px solid rgba(227,204,175,.32) !important;
+  box-shadow:none !important;
+}
+.bnl-reply-compose textarea::placeholder{color:#b5a8a2;opacity:1}
+.bnl-reply-compose textarea:focus{
+  outline:2px solid rgba(223,121,154,.6);
+  outline-offset:1px;
+}
+.bnl-reply-compose button{
+  background:#a72f58 !important;
+  color:#fff7f8 !important;
+  border:1px solid rgba(255,192,212,.25);
+}
+.bnl-reply-compose button:hover{background:#bd406b !important}
+.bnl-review-upload{
+  background:#232b23 !important;
+  color:#f4e7de;
+  border:1px dashed rgba(220,153,176,.65);
+}
+.bnl-review-upload label{color:#f4bbcd !important}
+.bnl-review-upload p{color:#d3c1ba !important}
+.bnl-review-upload input{color:#f4e7de}
+.bnl-review-upload input::file-selector-button{
+  background:#394237;color:#fff2eb;border:1px solid #806773;
+  border-radius:8px;padding:7px 10px;cursor:pointer;
+}
+.bnl-chat-image-grid .bnl-chat-image-button{
+  background:#253027;
+  border-color:rgba(227,204,175,.32);
+}
+.bnl-review-thumb{border-color:rgba(227,204,175,.32)}
